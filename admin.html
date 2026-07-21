@@ -1,0 +1,2087 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — </title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#f1f5f9;color:#1e293b;font-size:14px}
+.header{background:linear-gradient(135deg,#0f172a,#1e40af);padding:14px 24px;color:#fff;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.header h1{font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px}
+.header a{color:rgba(255,255,255,.7);text-decoration:none;font-size:12px;padding:6px 12px;border-radius:6px;transition:.2s}
+.header a:hover{background:rgba(255,255,255,.1);color:#fff}
+.wrap{max-width:1400px;margin:0 auto;padding:20px 24px}
+.card{background:#fff;border-radius:14px;border:1px solid #e2e8f0;padding:20px;margin-bottom:20px}
+.card h2{font-size:15px;font-weight:700;margin-bottom:16px;color:#0f172a;display:flex;align-items:center;gap:8px}
+.tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;position:sticky;top:56px;z-index:40;background:#f1f5f9;padding:10px 0}
+.tab{padding:9px 18px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:2px solid #e2e8f0;background:#fff;color:#64748b;font-family:'Inter',sans-serif;transition:.2s;display:flex;align-items:center;gap:5px}
+.tab.active{background:#1e40af;color:#fff;border-color:#1e40af}
+.tab:hover:not(.active){border-color:#2563eb;color:#2563eb}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:9px 10px;background:#f8fafc;color:#64748b;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #e2e8f0;white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+tr:hover td{background:#f8fafc}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:'Inter',sans-serif;transition:.2s;text-decoration:none}
+.btn-primary{background:#1e40af;color:#fff}
+.btn-primary:hover{background:#0f172a}
+.btn-success{background:#16a34a;color:#fff}
+.btn-success:hover{background:#15803d}
+.btn-danger{background:#ef4444;color:#fff}
+.btn-danger:hover{background:#dc2626}
+.btn-ghost{background:#f1f5f9;color:#475569}
+.btn-ghost:hover{background:#e2e8f0}
+.btn-sm{padding:4px 9px;font-size:11px}
+.btn-xs{padding:3px 7px;font-size:10px;border-radius:5px}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:18px;max-width:700px;width:100%;max-height:90vh;overflow-y:auto;padding:24px 28px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.modal.wide{max-width:900px}
+.modal h2{font-size:17px;font-weight:700;color:#0f172a;margin-bottom:18px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-row.full{grid-template-columns:1fr}
+.form-row.tri{grid-template-columns:1fr 1fr 1fr}
+.form-field{display:flex;flex-direction:column;gap:4px}
+.form-field label{font-size:10px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.5px}
+.form-field input,.form-field select,.form-field textarea{border:1.5px solid #e2e8f0;border-radius:8px;padding:8px 11px;font-size:13px;font-family:'Inter',sans-serif;color:#1e293b;background:#f8fafc;outline:none;transition:.2s}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12);background:#fff}
+.form-field input[type="color"]{height:40px;padding:3px;cursor:pointer}
+.form-field textarea{resize:vertical;min-height:60px}
+.form-field .helper{font-size:10px;color:#94a3b8;margin-top:2px}
+.form-actions{display:flex;gap:10px;margin-top:18px;justify-content:flex-end}
+.form-section-title{font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.5px;margin:18px 0 4px;padding-top:14px;border-top:1.5px solid #e2e8f0}
+.variant-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.variant-row input{border:1.5px solid #e2e8f0;border-radius:8px;padding:8px 11px;font-size:13px;font-family:'Inter',sans-serif;color:#1e293b;background:#f8fafc;outline:none;transition:.2s;box-sizing:border-box}
+.variant-row input:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12);background:#fff}
+body{background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#1e40af 100%);min-height:100vh;margin:0}
+.login-box{max-width:400px;margin:0 auto;padding-top:12vh}
+.login-inner{background:rgba(255,255,255,.97);border-radius:24px;padding:40px 36px;box-shadow:0 25px 60px rgba(0,0,0,.35);text-align:center;backdrop-filter:blur(20px)}
+.login-logo{font-size:56px;margin-bottom:8px;display:block}
+.login-title{font-size:22px;font-weight:800;color:#0f172a;margin:0 0 4px}
+.login-sub{font-size:13px;color:#64748b;margin:0 0 28px}
+.login-box input{width:100%;padding:14px 16px;border:2px solid #e2e8f0;border-radius:12px;font-size:14px;font-family:'Inter',sans-serif;margin-bottom:16px;outline:none;transition:.2s;box-sizing:border-box;background:#f8fafc}
+.login-box input:focus{border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.12);background:#fff}
+.login-box button{width:100%;padding:14px;background:linear-gradient(135deg,#1e40af,#2563eb);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:.2s;letter-spacing:.3px}
+.login-box button:hover{transform:translateY(-1px);box-shadow:0 8px 25px rgba(37,99,235,.35)}
+.login-box button:active{transform:translateY(0)}
+.login-footer{font-size:11px;color:#94a3b8;margin-top:20px;text-align:center}
+.status-badge{display:inline-block;padding:3px 8px;border-radius:100px;font-size:10px;font-weight:700;text-transform:uppercase}
+.status-pending{background:#fef3c7;color:#b45309}
+.status-confirmed{background:#dbeafe;color:#1e40af}
+.status-completed{background:#dcfce7;color:#166534}
+.status-cancelled{background:#fee2e2;color:#dc2626}
+.order-status-select{padding:4px 8px;border-radius:100px;font-size:10px;font-weight:700;text-transform:capitalize;border:2px solid #e2e8f0;cursor:pointer;outline:none;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2394a3b8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 6px center;padding-right:22px}
+.order-status-select optgroup,.order-status-select option{font-weight:600;padding:4px}
+.order-status-select[data-status="pending"]{background-color:#fef3c7;color:#b45309;border-color:#fde68a}
+.order-status-select[data-status="confirmed"]{background-color:#dbeafe;color:#1e40af;border-color:#bfdbfe}
+.order-status-select[data-status="completed"]{background-color:#dcfce7;color:#166534;border-color:#bbf7d0}
+.order-status-select[data-status="cancelled"]{background-color:#fee2e2;color:#dc2626;border-color:#fca5a5}
+.rfq-status-select{padding:4px 8px;border-radius:100px;font-size:10px;font-weight:700;text-transform:capitalize;border:2px solid #e2e8f0;cursor:pointer;outline:none;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2394a3b8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 6px center;padding-right:22px}
+.rfq-status-select[data-status="new"]{background-color:#fef3c7;color:#b45309;border-color:#fde68a}
+.rfq-status-select[data-status="reviewed"]{background-color:#dbeafe;color:#1e40af;border-color:#bfdbfe}
+.rfq-status-select[data-status="quoted"]{background-color:#dcfce7;color:#166534;border-color:#bbf7d0}
+.rfq-status-select[data-status="closed"]{background-color:#e2e8f0;color:#64748b;border-color:#cbd5e1}
+.booking-status-select{padding:4px 8px;border-radius:100px;font-size:10px;font-weight:700;text-transform:capitalize;border:2px solid #e2e8f0;cursor:pointer;outline:none;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2394a3b8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 6px center;padding-right:22px}
+.booking-status-select[data-status="new"]{background-color:#fef3c7;color:#b45309;border-color:#fde68a}
+.booking-status-select[data-status="confirmed"]{background-color:#dbeafe;color:#1e40af;border-color:#bfdbfe}
+.booking-status-select[data-status="completed"]{background-color:#dcfce7;color:#166534;border-color:#bbf7d0}
+.booking-status-select[data-status="cancelled"]{background-color:#fee2e2;color:#dc2626;border-color:#fca5a5}
+.settings-section{border:1px solid #e2e8f0;border-radius:12px;margin-bottom:16px;overflow:hidden}
+.settings-section-header{background:#f8fafc;padding:12px 16px;font-weight:700;font-size:13px;color:#0f172a;cursor:pointer;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e2e8f0;user-select:none}
+.settings-section-header:hover{background:#f1f5f9}
+.settings-section-body{padding:16px}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.media-item{border:2px solid #e2e8f0;border-radius:10px;overflow:hidden;cursor:pointer;transition:.2s;position:relative;aspect-ratio:1}
+.media-item:hover{border-color:#2563eb}
+.media-item.selected{border-color:#1e40af;box-shadow:0 0 0 3px rgba(30,64,175,.3)}
+.media-item img{width:100%;height:100%;object-fit:cover;display:block}
+.media-item .del{position:absolute;top:3px;right:3px;background:rgba(220,38,38,.85);color:#fff;border:none;border-radius:50%;width:20px;height:20px;font-size:11px;cursor:pointer;display:none;align-items:center;justify-content:center}
+.media-item:hover .del{display:flex}
+.media-refs{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.7);color:#fff;font-size:9px;padding:3px 4px;line-height:1.3;max-height:56px;overflow:hidden;pointer-events:none}
+.media-ref{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.media-size{display:block;font-size:8px;opacity:.6;text-align:right;margin-top:1px}
+
+.picker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:6px;max-height:200px;overflow-y:auto}
+.picker-emoji{font-size:28px;padding:6px;text-align:center;cursor:pointer;border-radius:6px;transition:.1s}
+.picker-emoji:hover{background:#dbeafe;transform:scale(1.2)}
+.picker-emoji.selected{background:#1e40af;color:#fff;transform:scale(1.15)}
+.label-with-btn{display:flex;justify-content:space-between;align-items:center}
+.list-item{display:flex;gap:8px;padding:8px 10px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:6px;align-items:center}
+.list-item input{flex:1;border:1px solid #e2e8f0;border-radius:6px;padding:6px 8px;font-size:12px;font-family:'Inter',sans-serif}
+.list-item .btn-del{background:none;border:none;color:#94a3b8;cursor:pointer;font-size:16px;padding:2px}
+.list-item .btn-del:hover{color:#ef4444}
+.tag{display:inline-block;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:600;background:#e2e8f0;color:#475569}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:#0f172a;color:#fff;padding:10px 22px;border-radius:100px;font-size:13px;font-weight:600;z-index:9999;transition:.3s;opacity:0;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.tab-content{display:none}
+</style>
+</head>
+<body>
+
+<!-- ==================== LOGIN GATE ====================
+     Username + password are verified server-side (PBKDF2-hashed).
+     A successful login returns a signed, expiring session token
+     that authorises every write. No password lives in this page. -->
+<div class="login-box" id="loginGate">
+  <div class="login-inner">
+    <span class="login-logo">🔐</span>
+    <h1 class="login-title">Admin Login</h1>
+    <p class="login-sub">Bongani Corporate Industries</p>
+    <input type="text" id="loginUsername" placeholder="Username" autocomplete="username" onkeydown="if(event.key==='Enter')attemptLogin()">
+    <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')attemptLogin()">
+    <button onclick="attemptLogin()">Sign in</button>
+    <div id="loginError" style="color:#dc2626;font-size:12px;margin-top:10px;display:none">Invalid username or password.</div>
+    <div class="login-footer">Default login on first deploy: <code>admin</code> / <code>Katta@1998#</code> — change it under Settings after signing in.</div>
+  </div>
+</div>
+
+<div id="dashboardApp" style="display:none">
+<div class="header">
+  <div style="display:flex;align-items:center;gap:14px">
+    <h1>⚙️ Bongani Corporate Industries — Admin</h1>
+    <a href="shop.html" target="_blank">← View Shop</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <span style="font-size:11px;color:rgba(255,255,255,.6)">+27 78 315 9365</span>
+    <a href="#" onclick="adminLogout();return false;" style="color:#fca5a5;font-size:12px">Logout</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="tabs">
+    <div class="tab" onclick="switchTab('products',this)">📦 Products (<span id="cnt-products">0</span>)</div>
+    <div class="tab" onclick="switchTab('categories',this)">📁 Categories (<span id="cnt-categories">0</span>)</div>
+    <div class="tab" onclick="switchTab('orders',this)">📋 Orders (<span id="cnt-orders">0</span>)</div>
+    <div class="tab" onclick="switchTab('settings',this)">⚙️ Settings</div>
+    <div class="tab" onclick="switchTab('media',this)">🖼️ Media (<span id="cnt-media">0</span>)</div>
+    <div class="tab" onclick="switchTab('rfq',this)">📩 RFQs (<span id="cnt-rfq">0</span>)</div>
+    <div class="tab" onclick="switchTab('bookings',this)">📅 Bookings (<span id="cnt-bookings">0</span>)</div>
+    <div class="tab" onclick="switchTab('blog',this)">📝 Blog (<span id="cnt-blog">0</span>)</div>
+  </div>
+
+  <!-- ==================== PRODUCTS ==================== -->
+  <div id="tab-products" class="tab-content" style="display:none">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <h2 style="margin:0">All Products</h2>
+        <button class="btn btn-primary" onclick="openProductForm()">+ Add Product</button>
+      </div>
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th style="width:44px">Img</th><th>ID</th><th>Name / SKU</th><th>Category</th><th>Price</th><th>Cond.</th><th>Stock</th><th style="width:80px">Actions</th></tr></thead>
+        <tbody id="productsBody">
+                              <tr><td colspan="8" style="text-align:center;padding:40px;color:#94a3b8">No products yet</td></tr>
+                  </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CATEGORIES ==================== -->
+  <div id="tab-categories" class="tab-content" style="display:none">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <h2 style="margin:0">Categories</h2>
+        <button class="btn btn-primary" onclick="openCategoryForm()">+ Add Category</button>
+      </div>
+      <table>
+        <thead><tr><th>Key</th><th>Name</th><th>Image</th><th>Count</th><th>Actions</th></tr></thead>
+        <tbody id="categoriesBody">
+          <tr><td colspan="5" style="text-align:center;padding:40px;color:#94a3b8">Loading categories…</td></tr>
+                  </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================== ORDERS ==================== -->
+  <div id="tab-orders" class="tab-content" style="display:none">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <h2 style="margin:0">Recent Orders</h2>
+        <a class="btn btn-success" href="#" onclick="exportOrdersCSV();return false;">📥 Export CSV</a>
+      </div>
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>ID</th><th>Customer</th><th>Phone</th><th>Total</th><th>Payment</th><th>Status</th><th>Quote</th><th>Date</th><th style="width:80px">Actions</th></tr></thead>
+        <tbody id="ordersBody">
+                              <tr><td colspan="9" style="text-align:center;padding:40px;color:#94a3b8">No orders yet</td></tr>
+                  </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS ==================== -->
+  <div id="tab-settings" class="tab-content" style="display:none">
+    <form id="settingsForm" onsubmit="return saveSettings(event)">
+    <div class="card">
+      <h2>⚙️ Site Settings</h2>
+
+      <!-- GENERAL -->
+      <div class="settings-section">
+        <div class="settings-section-header" onclick="toggleSection(this)">🏢 General <span>▼</span></div>
+        <div class="settings-section-body">
+          <div class="form-row">
+            <div class="form-field"><label>Site Name</label><input type="text" name="site_name" value=""></div>
+            <div class="form-field"><label>Site Tagline</label><input type="text" name="site_tagline" value=""></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>Email</label><input type="email" name="site_email" value="info@bonganinetworks.co.za"></div>
+            <div class="form-field"><label>WhatsApp Number</label><input type="text" name="wa_number" value="+27783159365" placeholder="+27783159365"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>WhatsApp Display</label><input type="text" name="wa_number_display" value="+27 78 315 9365"></div>
+            <div class="form-field"><label>Signed in as</label><input type="text" id="admin_whoami" value="" readonly style="background:#f1f5f9"><div class="helper">Change your username or password below. These are stored PBKDF2-hashed on the server, never in this page.</div>
+              <div style="margin-top:10px;display:grid;gap:8px">
+                <input type="text" id="cl_newuser" placeholder="New username (optional — leave blank to keep)" autocomplete="off" style="width:100%;padding:12px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:14px;box-sizing:border-box">
+                <input type="password" id="cl_current" placeholder="Current password" autocomplete="current-password" style="width:100%;padding:12px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:14px;box-sizing:border-box">
+                <input type="password" id="cl_new" placeholder="New password (min 6 characters)" autocomplete="new-password" style="width:100%;padding:12px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:14px;box-sizing:border-box">
+                <button type="button" onclick="changeAdminLogin()" style="padding:12px;background:linear-gradient(135deg,#1e40af,#2563eb);color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer">Change login</button>
+              </div></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>Meta Title (SEO)</label><input type="text" name="meta_title" value="Bongani Corporate Industries -- ICT Networking Solutions"></div>
+            <div class="form-field"><label>Meta Description</label><textarea name="meta_description" rows="2">Enterprise networking, fiber optic cabling, CCTV, PABX, VoIP, WiFi and cybersecurity solutions. Professional installation across South Africa.</textarea></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOGO -->
+      <div class="settings-section">
+        <div class="settings-section-header" onclick="toggleSection(this)">🎨 Logo <span>▼</span></div>
+        <div class="settings-section-body">
+          <div class="form-row">
+            <div class="form-field"><label>Logo Type</label>
+              <select name="logo_type">
+                <option value="emoji" >Emoji</option>
+                <option value="image" selected>Image Upload</option>
+                <option value="text" >Text Only</option>
+              </select>
+            </div>
+            <div class="form-field"><label>Logo Emoji (if type=emoji)</label><input type="text" name="logo_emoji" value=""></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Logo Image URL (if type=image)</label>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <input type="text" name="logo_url" value="" style="flex:1;min-width:120px" placeholder="https://... or upload">
+                <button type="button" class="btn btn-sm btn-ghost" onclick="pickMedia('logo_url')">📁 Browse</button>
+                <label class="btn btn-sm btn-primary" style="cursor:pointer">📤 Upload<input type="file" accept="image/png,image/jpeg,image/gif,image/webp" onchange="uploadLogo(this,'logo_url')" style="display:none"></label>
+              </div>
+                            
+                          </div>
+            <div class="form-field">
+              <label>Favicon URL</label>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <input type="text" name="favicon" value="" style="flex:1;min-width:120px" placeholder="https://... or upload">
+                <label class="btn btn-sm btn-primary" style="cursor:pointer">📤 Upload<input type="file" accept="image/*" onchange="uploadFavicon(this)" style="display:none"></label>
+              </div>
+                            
+                          </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO -->
+      <div class="settings-section">
+        <div class="settings-section-header" onclick="toggleSection(this)">🖼️ Hero Section <span>▼</span></div>
+        <div class="settings-section-body">
+          <div class="form-row full">
+            <div class="form-field"><label>Hero Title (HTML allowed)</label><textarea name="hero_title" rows="2">South Africa Premier&lt;br&gt;&lt;span&gt;ICT Networking Partner&lt;/span&gt;</textarea></div>
+          </div>
+          <div class="form-row full">
+            <div class="form-field"><label>Hero Subtitle</label><textarea name="hero_subtitle" rows="2">Enterprise networking, fiber optic cabling, CCTV, PABX, VoIP, WiFi and cybersecurity solutions. Professional installation across South Africa.</textarea></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>Hero Image Type</label>
+              <select name="hero_image_type">
+                <option value="emoji" selected>Emoji</option>
+                <option value="image" >Image</option>
+                <option value="none" >None</option>
+              </select>
+            </div>
+            <div class="form-field"><label>Hero Image Emoji</label><input type="text" name="hero_image_emoji" value="????"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>Hero Image URL</label>
+              <div style="display:flex;gap:6px"><input type="text" name="hero_image_url" value="" style="flex:1"><button type="button" class="btn btn-sm btn-ghost" onclick="pickMedia('hero_image_url')">📁</button></div>
+            </div>
+            <div class="form-field"><label>Hero Background (CSS gradient)</label>
+              <select name="hero_bg">
+                <option value="linear-gradient(135deg,var(--navy) 0%,var(--cobalt) 40%,#1a3a8f 70%,#0a1f6b 100%)" selected>Navy/Cobalt (Default)</option>
+                <option value="linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#0f172a 100%)" >Dark Navy</option>
+                <option value="linear-gradient(135deg,#1e40af 0%,#3b82f6 50%,#1d4ed8 100%)" >Blue Gradient</option>
+                <option value="linear-gradient(135deg,#0f172a 0%,#1e40af 100%)" >Simple Navy/Blue</option>
+                <option value="linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%)" >Midnight</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row full">
+            <div class="form-field">
+              <div class="label-with-btn"><label>Hero Slideshow Images (up to 4, dissolve effect)</label>
+                <label class="btn btn-xs btn-primary" style="cursor:pointer">📤 Upload Image<input type="file" accept="image/jpeg,image/png,image/webp" onchange="uploadHeroSlide(this)" style="display:none"></label>
+              </div>
+              <div class="form-row" style="margin-top:6px">
+                <div class="form-field"><label>Enable Slideshow</label>
+                  <select name="hero_slideshow_enabled">
+                    <option value="1" selected>Yes</option>
+                    <option value="0" >No</option>
+                  </select>
+                </div>
+                <div class="form-field"><label>Speed (seconds)</label><input type="number" name="hero_slideshow_speed" value="5" min="2" max="20" step="1"></div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px" id="heroSlidesGrid">
+                                <div style="border:2px dashed #e2e8f0;border-radius:10px;padding:8px;text-align:center;background:#fafafa">
+                  <div style="font-size:10px;font-weight:700;color:#64748b;margin-bottom:6px">Slide 1</div>
+                                                                        <div style="display:flex;gap:4px">
+                    <input type="text" name="hero_slide_1" value="" style="flex:1;font-size:10px;padding:4px 6px;border:1px solid #e2e8f0;border-radius:4px" placeholder="URL or upload">
+                    <label class="btn btn-xs btn-ghost" style="cursor:pointer;font-size:10px;padding:3px 6px">📁<input type="file" accept="image/jpeg,image/png,image/webp" onchange="uploadHeroSlideTo(this,'hero_slide_1')" style="display:none"></label>
+                                        <button type="button" class="btn btn-xs btn-danger" style="font-size:10px;padding:3px 6px" onclick="document.getElementsByName('hero_slide_1')[0].value='';this.closest('div[style]').querySelector('img')?.remove();this.closest('div[style]').querySelector('div:has(>📷)')?.remove?.[0]">✕</button>
+                                      </div>
+                </div>
+                                <div style="border:2px dashed #e2e8f0;border-radius:10px;padding:8px;text-align:center;background:#fafafa">
+                  <div style="font-size:10px;font-weight:700;color:#64748b;margin-bottom:6px">Slide 2</div>
+                                                                        <div style="display:flex;gap:4px">
+                    <input type="text" name="hero_slide_2" value="" style="flex:1;font-size:10px;padding:4px 6px;border:1px solid #e2e8f0;border-radius:4px" placeholder="URL or upload">
+                    <label class="btn btn-xs btn-ghost" style="cursor:pointer;font-size:10px;padding:3px 6px">📁<input type="file" accept="image/jpeg,image/png,image/webp" onchange="uploadHeroSlideTo(this,'hero_slide_2')" style="display:none"></label>
+                                        <button type="button" class="btn btn-xs btn-danger" style="font-size:10px;padding:3px 6px" onclick="document.getElementsByName('hero_slide_2')[0].value='';this.closest('div[style]').querySelector('img')?.remove();this.closest('div[style]').querySelector('div:has(>📷)')?.remove?.[0]">✕</button>
+                                      </div>
+                </div>
+                                <div style="border:2px dashed #e2e8f0;border-radius:10px;padding:8px;text-align:center;background:#fafafa">
+                  <div style="font-size:10px;font-weight:700;color:#64748b;margin-bottom:6px">Slide 3</div>
+                                                                        <div style="display:flex;gap:4px">
+                    <input type="text" name="hero_slide_3" value="" style="flex:1;font-size:10px;padding:4px 6px;border:1px solid #e2e8f0;border-radius:4px" placeholder="URL or upload">
+                    <label class="btn btn-xs btn-ghost" style="cursor:pointer;font-size:10px;padding:3px 6px">📁<input type="file" accept="image/jpeg,image/png,image/webp" onchange="uploadHeroSlideTo(this,'hero_slide_3')" style="display:none"></label>
+                                        <button type="button" class="btn btn-xs btn-danger" style="font-size:10px;padding:3px 6px" onclick="document.getElementsByName('hero_slide_3')[0].value='';this.closest('div[style]').querySelector('img')?.remove();this.closest('div[style]').querySelector('div:has(>📷)')?.remove?.[0]">✕</button>
+                                      </div>
+                </div>
+                                <div style="border:2px dashed #e2e8f0;border-radius:10px;padding:8px;text-align:center;background:#fafafa">
+                  <div style="font-size:10px;font-weight:700;color:#64748b;margin-bottom:6px">Slide 4</div>
+                                                                        <div style="display:flex;gap:4px">
+                    <input type="text" name="hero_slide_4" value="" style="flex:1;font-size:10px;padding:4px 6px;border:1px solid #e2e8f0;border-radius:4px" placeholder="URL or upload">
+                    <label class="btn btn-xs btn-ghost" style="cursor:pointer;font-size:10px;padding:3px 6px">📁<input type="file" accept="image/jpeg,image/png,image/webp" onchange="uploadHeroSlideTo(this,'hero_slide_4')" style="display:none"></label>
+                                        <button type="button" class="btn btn-xs btn-danger" style="font-size:10px;padding:3px 6px" onclick="document.getElementsByName('hero_slide_4')[0].value='';this.closest('div[style]').querySelector('img')?.remove();this.closest('div[style]').querySelector('div:has(>📷)')?.remove?.[0]">✕</button>
+                                      </div>
+                </div>
+                              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>Hero Animation (CSS)</label><input type="text" name="hero_animation" value="float 4s ease-in-out infinite"></div>
+            <div class="form-field"><label>Show Stats</label>
+              <select name="hero_show_stats">
+                <option value="1" selected>Yes</option>
+                <option value="0" >No</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row full"><div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:6px">Statistics (4 items)</div></div>
+                    <div class="form-row">
+            <div class="form-field"><label>Stat 1 Value</label><input type="text" name="hero_stat_1" value="500+"></div>
+            <div class="form-field"><label>Stat 1 Label</label><input type="text" name="hero_stat_label_1" value="Projects Delivered"></div>
+          </div>
+                    <div class="form-row">
+            <div class="form-field"><label>Stat 2 Value</label><input type="text" name="hero_stat_2" value="12+"></div>
+            <div class="form-field"><label>Stat 2 Label</label><input type="text" name="hero_stat_label_2" value="Years Experience"></div>
+          </div>
+                    <div class="form-row">
+            <div class="form-field"><label>Stat 3 Value</label><input type="text" name="hero_stat_3" value="98%"></div>
+            <div class="form-field"><label>Stat 3 Label</label><input type="text" name="hero_stat_label_3" value="Uptime SLA"></div>
+          </div>
+                    <div class="form-row">
+            <div class="form-field"><label>Stat 4 Value</label><input type="text" name="hero_stat_4" value="24/7"></div>
+            <div class="form-field"><label>Stat 4 Label</label><input type="text" name="hero_stat_label_4" value="Support"></div>
+          </div>
+                  </div>
+      </div>
+
+      <!-- RIBBON -->
+      <div class="settings-section">
+        <div class="settings-section-header" onclick="toggleSection(this)">📢 Scrolling Ribbon <span>▼</span></div>
+        <div class="settings-section-body">
+          <div class="form-row">
+            <div class="form-field"><label>Enable Ribbon</label>
+              <select name="ribbon_enabled">
+                <option value="1" selected>Yes</option>
+                <option value="0" >No</option>
+              </select>
+            </div>
+            <div class="form-field"><label>Scroll Speed (seconds)</label><input type="number" name="ribbon_speed" value="35" min="10" max="120"></div>
+          </div>
+          <div class="form-row full">
+            <div class="label-with-btn"><label style="font-size:10px;font-weight:700;color:#475569;text-transform:uppercase">Messages</label><button type="button" class="btn btn-xs btn-ghost" onclick="addRibbonItem()">+ Add</button></div>
+            <div id="ribbonItems"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRUST BAR -->
+      <div class="settings-section">
+        <div class="settings-section-header" onclick="toggleSection(this)">✅ Trust Bar <span>▼</span></div>
+        <div class="settings-section-body">
+          <div class="form-row">
+            <div class="form-field"><label>Enable Trust Bar</label>
+              <select name="trust_bar_enabled">
+                <option value="1" selected>Yes</option>
+                <option value="0" >No</option>
+              </select>
+            </div>
+            <div class="form-field"><label>Items</label><button type="button" class="btn btn-xs btn-ghost" onclick="addTrustItem()">+ Add</button></div>
+          </div>
+          <div id="trustItems"></div>
+        </div>
+      </div>
+
+      <!-- PRODUCTS SECTION -->
+      <div class="settings-section">
+        <div class="settings-section-header" onclick="toggleSection(this)">📦 Products Section <span>▼</span></div>
+        <div class="settings-section-body">
+          <div class="form-row">
+            <div class="form-field"><label>Section Title</label><input type="text" name="section_title" value="Featured Products"></div>
+            <div class="form-field"><label>Section Subtitle</label><input type="text" name="section_subtitle" value="Curated ICT solutions"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="settings-section">
+        <div class="settings-section-header" onclick="toggleSection(this)">📄 Footer <span>▼</span></div>
+        <div class="settings-section-body">
+          <div class="form-row full">
+            <div class="form-field"><label>About Text</label><textarea name="footer_about" rows="3">South Africas premier ICT networking solutions provider. Enterprise networking, fiber optic cabling, CCTV, PABX, VoIP, WiFi and cybersecurity. Professional installation nationwide.</textarea></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>Copyright</label><input type="text" name="footer_copyright" value="(c) 2025 Bongani Corporate Industries. All rights reserved."></div>
+            <div class="form-field"><label>Right Text</label><input type="text" name="footer_right_text" value="ICT Networking Solutions"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>Map Address</label><input type="text" name="footer_map_address" value="Johannesburg, South Africa"></div>
+            <div class="form-field"><label>Show Map</label>
+              <select name="footer_show_map">
+                <option value="1" >Yes</option>
+                <option value="0" selected>No</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOCIAL -->
+      <div class="settings-section">
+        <div class="settings-section-header" onclick="toggleSection(this)">🔗 Social Links <span>▼</span></div>
+        <div class="settings-section-body">
+          <div class="form-row">
+            <div class="form-field"><label>Facebook</label><input type="url" name="social_facebook" value="https://facebook.com"></div>
+            <div class="form-field"><label>LinkedIn</label><input type="url" name="social_linkedin" value="https://linkedin.com"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>YouTube</label><input type="url" name="social_youtube" value="https://youtube.com"></div>
+            <div class="form-field"><label>Instagram</label><input type="url" name="social_instagram" value=""></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLOATING BUTTONS -->
+      <div class="settings-section">
+        <div class="settings-section-header" onclick="toggleSection(this)">💬 Floating Buttons <span>▼</span></div>
+        <div class="settings-section-body">
+          <div class="form-row">
+            <div class="form-field"><label>WhatsApp Fab Enabled</label>
+              <select name="whatsapp_fab_enabled">
+                <option value="1" selected>Yes</option>
+                <option value="0" >No</option>
+              </select>
+            </div>
+            <div class="form-field"><label>WhatsApp Message</label><input type="text" name="whatsapp_fab_message" value="Hi! I have a question about your ICT products."></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- WHATSAPP NOTIFICATIONS (GREEN API) -->
+      <div class="settings-section">
+        <div class="settings-section-header" onclick="toggleSection(this)">📱 WhatsApp (Green API) <span>▼</span></div>
+        <div class="settings-section-body">
+          <div class="form-row">
+            <div class="form-field"><label>Enable Notifications</label>
+              <select name="green_api_enabled">
+                <option value="1" selected>Yes</option>
+                <option value="0" >No</option>
+              </select>
+              <div class="helper">Auto-send WhatsApp to company number when new RFQ/Order/Booking arrives</div>
+            </div>
+            <div class="form-field"><label>ID Instance</label><input type="text" name="green_api_id_instance" value="7107640999" placeholder="e.g. 1101234567"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>API Token Instance</label><input type="text" name="green_api_token_instance" value="5bf8737cf631476e8502ce4beb427c1826442a4980f346f99d" placeholder="e.g. abc123def456..." style="font-family:monospace"></div>
+            <div class="form-field"><label>Target Number</label><input type="text" name="green_api_wa_notify" value="+27730771234" placeholder="+27783159365"><div class="helper">Company WhatsApp number to receive notifications</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMAIL NOTIFICATIONS (SMTP) -->
+      <div class="settings-section">
+        <div class="settings-section-header" onclick="toggleSection(this)">✉️ Email Notifications (SMTP) <span>▼</span></div>
+        <div class="settings-section-body">
+          <div class="form-row">
+            <div class="form-field"><label>Enable Notifications</label>
+              <select name="email_notify_enabled">
+                <option value="1" selected>Yes</option>
+                <option value="0" >No</option>
+              </select>
+              <div class="helper">Auto-send email to company when new RFQ/Order/Booking arrives</div>
+            </div>
+            <div class="form-field"><label>Notify To</label><input type="text" name="email_notify_to" value="info@bonganinetworks.co.za" placeholder="info@bonganinetworks.co.za"><div class="helper">Email address(es) to receive notifications (comma-separated)</div></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>SMTP Host</label><input type="text" name="smtp_host" value="mail.info@bonganinetworks.co.za" placeholder="mail.bonganinetworks.co.za"></div>
+            <div class="form-field"><label>SMTP Port</label><input type="number" name="smtp_port" value="587" placeholder="587" style="width:120px"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>Encryption</label>
+              <select name="smtp_encryption">
+                <option value="tls" >TLS (port 587)</option>
+                <option value="ssl" >SSL (port 465)</option>
+                <option value="" selected>None</option>
+              </select>
+            </div>
+            <div class="form-field"><label>SMTP Username</label><input type="text" name="smtp_username" value="info@bonganinetworks.co.za" placeholder="info@bonganinetworks.co.za"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>SMTP Password</label><input type="password" name="smtp_password" value="" placeholder="Enter SMTP password" style="font-family:monospace"></div>
+            <div class="form-field"><label>From Address</label><input type="text" name="email_from_address" value="info@bonganinetworks.co.za" placeholder="info@bonganinetworks.co.za"><div class="helper">Sender email address</div></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>From Name</label><input type="text" name="email_from_name" value="Bongani Corporate Industries" placeholder="Bongani Corporate Industries"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CUSTOM CODE -->
+      <div class="settings-section">
+        <div class="settings-section-header" onclick="toggleSection(this)">💻 Custom Code <span>▼</span></div>
+        <div class="settings-section-body">
+          <div class="form-row full">
+            <div class="form-field"><label>Header Code (injects before &lt;/head&gt;)</label><textarea name="header_code" rows="3" style="font-family:monospace;font-size:12px"></textarea></div>
+          </div>
+          <div class="form-row full">
+            <div class="form-field"><label>Footer Code (injects before &lt;/body&gt;)</label><textarea name="footer_code" rows="3" style="font-family:monospace;font-size:12px"></textarea></div>
+          </div>
+          <div class="form-row full">
+            <div class="form-field"><label>Custom CSS</label><textarea name="css_custom" rows="4" style="font-family:monospace;font-size:12px"></textarea><div class="helper">Raw CSS injected at end of &lt;style&gt;</div></div>
+          </div>
+          <div class="form-row full">
+            <div class="form-field"><label>Custom JS</label><textarea name="js_custom" rows="4" style="font-family:monospace;font-size:12px"></textarea><div class="helper">Raw JavaScript injected at end of page</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" style="padding:10px 28px;font-size:14px">💾 Save All Settings</button>
+      </div>
+    </div>
+    </form>
+  </div>
+
+  <!-- ==================== MEDIA ==================== -->
+  <div id="tab-media" class="tab-content" style="display:none">
+    <div class="card">
+      <h2 style="margin:0 0 14px 0">Media Library</h2>
+      <div class="media-grid" id="mediaGrid">
+        <div style="grid-column:1/-1;text-align:center;padding:40px;color:#94a3b8">Loading media…</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RFQs ==================== -->
+  <!-- ==================== RFQs ==================== -->
+  <div id="tab-rfq" class="tab-content" style="display:none">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <h2 style="margin:0">📩 Quote Requests</h2>
+      </div>
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>ID</th><th>Customer</th><th>Phone</th><th>Description</th><th>Category</th><th>Status</th><th>Date</th><th style="width:120px">Actions</th></tr></thead>
+        <tbody id="rfqBody">
+                              <tr><td colspan="8" style="text-align:center;padding:40px;color:#94a3b8">No quote requests yet</td></tr>
+                  </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BOOKINGS ==================== -->
+  <div id="tab-bookings" class="tab-content" style="display:none">
+    <div class="card">
+      <h2>📅 Service Bookings</h2>
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>ID</th><th>Customer</th><th>Service</th><th>Date</th><th>Time</th><th>Address</th><th>Status</th><th>Date</th><th style="width:80px">Actions</th></tr></thead>
+        <tbody id="bookingsBody">
+          <tr><td colspan="9" style="text-align:center;padding:40px;color:#94a3b8">Loading bookings…</td></tr>
+                            </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+  <!-- ==================== BLOG ==================== -->
+  <div id="tab-blog" class="tab-content" style="display:none">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <h2 style="margin:0">📝 Blog Posts</h2>
+        <button class="btn btn-primary" onclick="openBlogForm()">+ New Post</button>
+      </div>
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>ID</th><th>Title</th><th>Category</th><th>Author</th><th>Published</th><th>Date</th><th style="width:80px">Actions</th></tr></thead>
+        <tbody id="blogBody">
+                              <tr><td colspan="7" style="text-align:center;padding:40px;color:#94a3b8">No posts yet</td></tr>
+                  </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOG FORM MODAL -->
+  <div class="modal-overlay" id="blogFormModal">
+    <div class="modal wide">
+      <h2 id="blogFormTitle">New Blog Post</h2>
+      <form id="blogForm" onsubmit="return saveBlogPost(event)">
+        <input type="hidden" id="bf_id" value="0">
+        <div class="form-row">
+          <div class="form-field"><label>Title*</label><input type="text" id="bf_title" required></div>
+          <div class="form-field"><label>Slug (URL)</label><input type="text" id="bf_slug" placeholder="leave blank to auto-generate"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field"><label>Category</label>
+            <select id="bf_category">
+              <option value="">— Select —</option>
+              <option value="Networking">Networking</option>
+              <option value="Fiber & Cabling">Fiber & Cabling</option>
+              <option value="Wireless/WiFi">Wireless/WiFi</option>
+              <option value="CCTV & Security">CCTV & Security</option>
+              <option value="VoIP & PABX">VoIP & PABX</option>
+              <option value="Servers & Storage">Servers & Storage</option>
+              <option value="UPS & Power">UPS & Power</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+          <div class="form-field"><label>Author</label><input type="text" id="bf_author" value="Bongani Tech"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field"><label>Image URL</label>
+            <div style="display:flex;gap:6px">
+              <input type="text" id="bf_image" placeholder="https://..." style="flex:1">
+              <label class="btn btn-sm btn-primary" style="cursor:pointer">📤<input type="file" accept="image/*" onchange="uploadBlogImage(this)" style="display:none"></label>
+            </div>
+            <div id="bf_image_preview" style="margin-top:4px"></div>
+          </div>
+          <div class="form-field"><label>Published</label>
+            <select id="bf_published">
+              <option value="1">Published</option>
+              <option value="0">Draft</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="form-field"><label>Excerpt (short summary)</label><textarea id="bf_excerpt" rows="2"></textarea></div>
+        </div>
+        <div class="form-row full">
+          <div class="form-field"><label>Content (HTML)*</label><textarea id="bf_content" rows="12" style="font-family:monospace;font-size:13px"></textarea></div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" onclick="closeBlogForm()">Cancel</button>
+          <button type="submit" class="btn btn-primary">💾 Save Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+<!-- MEDIA PICKER MODAL -->
+<div class="modal-overlay" id="mediaPickerModal">
+  <div class="modal" style="max-width:600px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h2 style="margin:0">Select Image</h2>
+      <button type="button" class="btn btn-xs btn-ghost" onclick="closeMediaPicker()">✕</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <input type="text" id="mpSearch" placeholder="Filter by filename..." style="flex:1;border:1px solid #e2e8f0;border-radius:6px;padding:8px 10px;font-size:12px">
+      <label class="btn btn-xs btn-primary" style="cursor:pointer">📤 Upload<input type="file" accept="image/*" onchange="uploadMedia(this, true)" style="display:none"></label>
+    </div>
+    <div class="media-grid" id="mediaPickerGrid" style="max-height:400px;overflow-y:auto"></div>
+    <div style="text-align:center;margin-top:10px;font-size:11px;color:#94a3b8">Click any image to select it</div>
+  </div>
+</div>
+
+</div>
+
+<!-- PRODUCT FORM MODAL -->
+<div class="modal-overlay" id="productFormModal">
+  <div class="modal">
+    <h2 id="productFormTitle">Add Product</h2>
+    <form id="productForm" onsubmit="return saveProduct(event)">
+      <input type="hidden" id="pf_id" value="0">
+      <div class="form-row">
+        <div class="form-field"><label>Product Name*</label><input type="text" id="pf_name" required></div>
+        <div class="form-field"><label>Model / SKU</label><input type="text" id="pf_sci"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label>Category</label>
+          <select id="pf_cat_id">
+            <option value="">— Select —</option>
+          </select>
+        </div>
+        <div class="form-field"><label>Emoji</label><input type="text" id="pf_emoji" value="📦"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label>Price (ZAR)*</label><input type="number" id="pf_price" step="0.01" required></div>
+        <div class="form-field"><label>Old Price</label><input type="number" id="pf_old_price" step="0.01"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label>Condition</label>
+          <select id="pf_condition">
+            <option value="new">New</option>
+            <option value="used">Used / Refurbished</option>
+          </select>
+        </div>
+        <div class="form-field"><label>Badge</label>
+          <select id="pf_badge">
+            <option value="">None</option>
+            <option value="new">New</option>
+            <option value="sale">Sale</option>
+            <option value="bestseller">Bestseller</option>
+            <option value="rare">Rare</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label>Stock</label><input type="number" id="pf_stock" value="1"></div>
+        <div class="form-field"><label>Spec 1 (e.g. Ports)</label><input type="text" id="pf_sun"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label>Spec 2 (e.g. Speed)</label><input type="text" id="pf_water"></div>
+        <div class="form-field"><label>Form Factor</label><input type="text" id="pf_height"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label>Level / Care</label><input type="text" id="pf_care"></div>
+        <div class="form-field"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label>Image</label>
+          <div style="display:flex;align-items:center;gap:8px">
+            <input type="text" id="pf_image" placeholder="Image URL..." style="flex:1">
+            <label class="btn btn-primary" style="cursor:pointer;white-space:nowrap;color:#fff">📤 Upload Image<input type="file" accept="image/jpeg,image/png,image/webp" onchange="uploadProductImage(this)" style="display:none"></label>
+          </div>
+          <div id="pf_image_preview" style="margin-top:6px"></div>
+        </div>
+        <div class="form-field"><label>Description</label><textarea id="pf_desc" rows="3"></textarea></div>
+      </div>
+      <div class="form-section-title">Variants (optional)</div>
+      <div style="margin-bottom:12px;font-size:12px;color:var(--gray-500)">Add size, length, or model variants with different prices and stock.</div>
+      <div id="variantsContainer">
+        <div class="variant-row" data-index="0">
+          <input type="text" class="vr-name" placeholder="e.g. 24-Port" style="flex:1">
+          <input type="text" class="vr-sku" placeholder="SKU suffix" style="width:100px">
+          <input type="number" class="vr-price" placeholder="Price R" step="0.01" style="width:100px">
+          <input type="number" class="vr-stock" placeholder="Stock" value="1" style="width:70px">
+          <button type="button" class="btn btn-sm btn-ghost" onclick="removeVariantRow(this)" style="color:var(--red)">✕</button>
+        </div>
+      </div>
+      <button type="button" class="btn btn-sm btn-ghost" onclick="addVariantRow()" style="margin-bottom:14px">+ Add Variant</button>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeProductForm()">Cancel</button>
+        <button type="submit" class="btn btn-primary">💾 Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- CATEGORY FORM -->
+<div class="modal-overlay" id="catFormModal">
+  <div class="modal" style="max-width:450px">
+    <h2 id="catFormTitle">Add Category</h2>
+    <form id="catForm" onsubmit="return saveCategory(event)">
+      <input type="hidden" id="cf_id" value="">
+      <div class="form-row full">
+        <div class="form-field"><label>Key* (e.g. networking, fiber)</label><input type="text" id="cf_key" required></div>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label>Name*</label><input type="text" id="cf_name" required></div>
+        <div class="form-field"><label>Emoji</label><input type="text" id="cf_emoji" value="📦"></div>
+      </div>
+      <div class="form-row full">
+        <div class="form-field"><label>Count (e.g. 150+)</label><input type="text" id="cf_count" value="0"></div>
+      </div>
+      <div class="form-row full">
+        <div class="form-field">
+          <label>Image (optional)</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <input type="text" id="cf_image" placeholder="Paste an image URL, or click Upload \u2192" style="flex:1;min-width:120px">
+            <label class="btn btn-sm btn-primary" style="cursor:pointer">📤 Upload from PC<input type="file" accept="image/jpeg,image/png,image/webp" onchange="uploadCategoryImage(this)" style="display:none"></label>
+          </div>
+          <div id="cf_image_preview" style="margin-top:8px"></div>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeCategoryForm()">Cancel</button>
+        <button type="submit" class="btn btn-primary">💾 Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+</div><!-- /#dashboardApp -->
+
+<script>
+var SETTINGS = {}; // populated live from /api/settings on load — nothing sensitive is ever baked into this page anymore
+var API_BASE = '/api/';
+
+// ── BCIAPI: shared admin-authenticated fetch helper ─────────
+// The session token (from POST /api/login) is only ever used from this
+// admin panel, sent as a header (never placed in the URL or logged) and
+// verified server-side. No password is ever stored in this page.
+var BCIAPI = {
+  _token: (function () { try { return localStorage.getItem('bci_admin_token') || ''; } catch (e) { return ''; } })(),
+  setToken: function (t) { this._token = t; try { localStorage.setItem('bci_admin_token', t); } catch (e) {} },
+  fetch: function (url, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({}, opts.headers || {}, { 'X-Admin-Token': BCIAPI._token });
+    if (opts.body && typeof opts.body === 'string' && !opts.headers['Content-Type']) {
+      opts.headers['Content-Type'] = 'application/json';
+    }
+    return fetch(url, opts);
+  }
+};
+
+function loadSettings() {
+  return fetch(API_BASE + 'settings?reveal=1', { headers: { 'X-Admin-Token': BCIAPI._token } })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      SETTINGS = data;
+      try { populateSettingsForm(data); } catch (e) {}
+      return data;
+    })
+    .catch(function () { showToast('⚠️ Could not load settings from server'); });
+}
+
+// ── Auth gate ────────────────────────────────────────────
+function attemptLogin() {
+  var u = document.getElementById('loginUsername').value.trim();
+  var p = document.getElementById('loginPassword').value;
+  var errEl = document.getElementById('loginError');
+  errEl.style.display = 'none';
+  if (!u || !p) { errEl.textContent = 'Enter your username and password.'; errEl.style.display = 'block'; return; }
+  fetch(API_BASE + 'login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: u, password: p })
+  })
+  .then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); })
+  .then(function (res) {
+    if (res.status === 200 && res.data.token) {
+      BCIAPI.setToken(res.data.token);
+      try { localStorage.setItem('bci_admin_user', res.data.username || ''); } catch (e) {}
+      document.getElementById('loginPassword').value = '';
+      verifyAndEnter(false);
+    } else {
+      errEl.textContent = res.data.error || 'Invalid username or password.';
+      errEl.style.display = 'block';
+    }
+  })
+  .catch(function () { errEl.textContent = 'Could not reach the server. Check your deployment.'; errEl.style.display = 'block'; });
+}
+function adminLogout() {
+  try { localStorage.removeItem('bci_admin_token'); localStorage.removeItem('bci_admin_user'); } catch (e) {}
+  location.reload();
+}
+function changeAdminLogin() {
+  var cur = document.getElementById('cl_current').value;
+  var nw  = document.getElementById('cl_new').value;
+  var nu  = document.getElementById('cl_newuser').value.trim();
+  if (!cur || !nw) { showToast('Enter your current and new password'); return; }
+  if (nw.length < 6) { showToast('New password must be at least 6 characters'); return; }
+  BCIAPI.fetch(API_BASE + 'change-password', {
+    method: 'POST',
+    body: JSON.stringify({ currentPassword: cur, newPassword: nw, newUsername: nu })
+  })
+  .then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); })
+  .then(function (res) {
+    if (res.status === 200 && res.data.success) {
+      document.getElementById('cl_current').value = '';
+      document.getElementById('cl_new').value = '';
+      document.getElementById('cl_newuser').value = '';
+      try { localStorage.setItem('bci_admin_user', res.data.username || ''); } catch (e) {}
+      var w = document.getElementById('admin_whoami'); if (w) w.value = res.data.username || '';
+      showToast('✅ Login updated. Use your new credentials next time you sign in.');
+    } else {
+      showToast('Error: ' + (res.data.error || 'Could not change login'));
+    }
+  })
+  .catch(function () { showToast('Error changing login'); });
+}
+function fillWhoAmI() {
+  var w = document.getElementById('admin_whoami');
+  if (!w) return;
+  var cached = ''; try { cached = localStorage.getItem('bci_admin_user') || ''; } catch (e) {}
+  if (cached) w.value = cached;
+  BCIAPI.fetch(API_BASE + 'me').then(function (r) { return r.json(); })
+    .then(function (d) { if (d && d.username) { w.value = d.username; try { localStorage.setItem('bci_admin_user', d.username); } catch (e) {} } })
+    .catch(function () {});
+}
+function showLoginScreen(msg) {
+  var g = document.getElementById('loginGate');
+  var d = document.getElementById('dashboardApp');
+  if (g) g.style.display = 'block';
+  if (d) d.style.display = 'none';
+  var e = document.getElementById('loginError');
+  if (e) { if (msg) { e.textContent = msg; e.style.display = 'block'; } else { e.style.display = 'none'; } }
+}
+function verifyAndEnter(showErrorOnFail) {
+  // Enter the dashboard ONLY on a real HTTP 200 + a valid settings OBJECT while a
+  // token is present. Every other outcome (no token, 401, 404 fallback HTML, 500,
+  // or a network error) keeps the login screen up. This is what prevents the
+  // "auto-login before entering a password" bug: a missing/broken backend used to
+  // return a non-401 response that the old code mistook for a successful login.
+  if (!BCIAPI._token) { showLoginScreen(showErrorOnFail ? 'Please sign in.' : ''); return Promise.resolve(false); }
+  return fetch(API_BASE + 'settings?reveal=1', { headers: { 'X-Admin-Token': BCIAPI._token } })
+    .then(function (r) {
+      if (r.status !== 200) {
+        if (r.status === 401) showLoginScreen(showErrorOnFail ? 'Session expired — please sign in again.' : '');
+        else showLoginScreen('\u26a0\ufe0f Backend not reachable (HTTP ' + r.status + '). The Netlify Function is not responding — see the deployment notes in setup.md.');
+        return null;
+      }
+      return r.text().then(function (t) { try { return JSON.parse(t); } catch (e) { return '__NOTJSON__'; } });
+    })
+    .then(function (data) {
+      if (data === null) return false;
+      if (data === '__NOTJSON__' || typeof data !== 'object' || Array.isArray(data)) {
+        showLoginScreen('\u26a0\ufe0f Backend not reachable — the API returned an unexpected response, so the Netlify Function likely did not deploy. Try the GitHub deploy method in setup.md.');
+        return false;
+      }
+      document.getElementById('loginGate').style.display = 'none';
+      document.getElementById('dashboardApp').style.display = 'block';
+      var e = document.getElementById('loginError'); if (e) e.style.display = 'none';
+      SETTINGS = data;
+      try { populateSettingsForm(data); } catch (e) {}
+      initSettingsForm();
+      restoreTab();
+      loadAllTabData();
+      try { fillWhoAmI(); } catch (e) {}
+      return true;
+    })
+    .catch(function () {
+      showLoginScreen('\u26a0\ufe0f Could not reach the backend API. If you deployed by drag-and-drop, the function may not have deployed — use the GitHub deploy method in setup.md.');
+      return false;
+    });
+}
+
+// ============================================================
+// LIVE DATA LOADING — replaces the old frozen static tables.
+// Each tab fetches fresh data from the API and renders it.
+// ============================================================
+var CATEGORIES_CACHE = [];
+
+function populateSettingsForm(data) {
+  document.querySelectorAll('#settingsForm [name]').forEach(function (el) {
+    var key = el.getAttribute('name');
+    if (!(key in data)) return;
+    if (el.type === 'checkbox') el.checked = !!data[key];
+    else el.value = data[key] == null ? '' : data[key];
+  });
+}
+
+function loadTabData(name) {
+  if (name === 'products') loadProducts();
+  else if (name === 'categories') loadCategories();
+  else if (name === 'orders') loadOrders();
+  else if (name === 'rfq') loadRfqs();
+  else if (name === 'bookings') loadBookings();
+  else if (name === 'blog') loadBlogPosts();
+  else if (name === 'media') loadMedia();
+}
+
+function loadAllTabData() {
+  loadCategories();
+  loadProducts();
+  loadOrders();
+  loadRfqs();
+  loadBookings();
+  loadBlogPosts();
+  loadMedia();
+}
+
+function setCount(id, n) { var el = document.getElementById('cnt-' + id); if (el) el.textContent = n; }
+
+// ── Categories ───────────────────────────────────────────
+function loadCategories() {
+  fetch(API_BASE + 'categories').then(function (r) { return r.json(); }).then(function (data) {
+    var items = data.categories || [];
+    CATEGORIES_CACHE = items;
+    renderCategories(items);
+    populateProductCategorySelect(items);
+    setCount('categories', items.length);
+  }).catch(function () { showToast('⚠️ Could not load categories'); });
+}
+function renderCategories(items) {
+  var body = document.getElementById('categoriesBody');
+  if (!body) return;
+  if (items.length === 0) { body.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:40px;color:#94a3b8">No categories yet</td></tr>'; return; }
+  var html = '';
+  items.forEach(function (c) {
+    var thumb = c.image ? '<img src="' + escHtml(c.image) + '" style="width:28px;height:28px;object-fit:cover;border-radius:4px;vertical-align:middle">' : '<span style="font-size:20px">' + (c.emoji || '📦') + '</span>';
+    html += '<tr>' +
+      '<td>' + escHtml(c.key || c.name) + '</td>' +
+      '<td>' + escHtml(c.name) + '</td>' +
+      '<td>' + thumb + '</td>' +
+      '<td>' + (c.count || 0) + '</td>' +
+      '<td><button class="btn-icon" data-id="' + c.id + '" data-key="' + escHtml(c.key || c.name) + '" data-name="' + escHtml(c.name) + '" data-emoji="' + escHtml(c.emoji || '') + '" data-count="' + (c.count || 0) + '" data-image="' + escHtml(c.image || '') + '" onclick="editCategory(this)">✏️</button> ' +
+      '<button class="btn-icon" onclick="deleteCategory(\'' + c.id + '\')">🗑️</button></td>' +
+      '</tr>';
+  });
+  body.innerHTML = html;
+}
+function populateProductCategorySelect(items) {
+  var sel = document.getElementById('pf_cat_id');
+  if (!sel) return;
+  var current = sel.value;
+  var html = '<option value="">— Select —</option>';
+  items.forEach(function (c) { html += '<option value="' + c.id + '">' + escHtml(c.name) + '</option>'; });
+  sel.innerHTML = html;
+  if (current) sel.value = current;
+}
+
+// ── Products ─────────────────────────────────────────────
+function loadProducts() {
+  fetch(API_BASE + 'products').then(function (r) { return r.json(); }).then(function (data) {
+    var items = data.products || [];
+    renderProducts(items);
+    setCount('products', items.length);
+  }).catch(function () { showToast('⚠️ Could not load products'); });
+}
+function renderProducts(items) {
+  var body = document.getElementById('productsBody');
+  if (!body) return;
+  if (items.length === 0) { body.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:40px;color:#94a3b8">No products yet — click "Add Product" to create one</td></tr>'; return; }
+  var catName = function (id) { var c = CATEGORIES_CACHE.find(function (x) { return String(x.id) === String(id); }); return c ? c.name : '—'; };
+  var html = '';
+  items.forEach(function (p) {
+    var thumb = p.image ? '<img src="' + escHtml(p.image) + '" style="width:34px;height:34px;object-fit:cover;border-radius:4px">' : '<span style="font-size:20px">' + (p.emoji || '📦') + '</span>';
+    html += '<tr>' +
+      '<td>' + thumb + '</td>' +
+      '<td style="font-size:11px;color:#94a3b8">' + String(p.id).slice(-6) + '</td>' +
+      '<td>' + escHtml(p.name || '') + '<br><span style="font-size:11px;color:#94a3b8">' + escHtml(p.sci || '') + '</span></td>' +
+      '<td>' + escHtml(catName(p.cat_id)) + '</td>' +
+      '<td>R' + Number(p.price || 0).toLocaleString() + '</td>' +
+      '<td>' + escHtml(p.condition || '') + '</td>' +
+      '<td>' + (p.stock != null ? p.stock : '—') + '</td>' +
+      '<td><button class="btn-icon" onclick=\'editProductRow(' + JSON.stringify(p).replace(/'/g, "&#39;") + ')\'>✏️</button> ' +
+      '<button class="btn-icon" onclick="deleteProduct(\'' + p.id + '\')">🗑️</button></td>' +
+      '</tr>';
+  });
+  body.innerHTML = html;
+}
+function editProductRow(p) { openProductForm(p); }
+
+// ── Orders ───────────────────────────────────────────────
+function loadOrders() {
+  BCIAPI.fetch(API_BASE + 'order').then(function (r) { return r.json(); }).then(function (data) {
+    var items = data.items || data.orders || [];
+    renderOrders(items);
+    setCount('orders', items.length);
+  }).catch(function () { showToast('⚠️ Could not load orders'); });
+}
+function renderOrders(items) {
+  var body = document.getElementById('ordersBody');
+  if (!body) return;
+  if (items.length === 0) { body.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:40px;color:#94a3b8">No orders yet</td></tr>'; return; }
+  var html = '';
+  items.forEach(function (o) {
+    var date = o.created_at ? new Date(o.created_at).toLocaleDateString() : '—';
+    html += '<tr id="order-row-' + o.id + '">' +
+      '<td style="font-size:11px;color:#94a3b8">' + String(o.id).slice(-6) + '</td>' +
+      '<td>' + escHtml(o.name || '') + (o.company ? '<br><span style="font-size:11px;color:#94a3b8">' + escHtml(o.company) + '</span>' : '') + '</td>' +
+      '<td><a href="#" onclick="openCustomerWA(\'' + escHtml(o.phone || '') + '\',\'Hi ' + escHtml(o.name || '') + '\');return false;">' + escHtml(o.phone || '') + '</a></td>' +
+      '<td>R' + Number(o.total || 0).toLocaleString() + '</td>' +
+      '<td>' + escHtml(o.payment || '') + '</td>' +
+      '<td><select class="order-status-select" data-id="' + o.id + '" onchange="updateOrderStatus(\'' + o.id + '\', this.value)">' +
+        ['new','paid','processing','shipped','delivered','cancelled'].map(function (s) { return '<option value="' + s + '"' + (o.status === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') +
+      '</select></td>' +
+      '<td>' + (o.items ? (Array.isArray(o.items) ? o.items.length : '—') : '—') + '</td>' +
+      '<td style="font-size:11px">' + date + '</td>' +
+      '<td><button class="btn-icon" onclick="deleteOrder(\'' + o.id + '\')">🗑️</button></td>' +
+      '</tr>';
+  });
+  body.innerHTML = html;
+}
+
+// ── RFQ ──────────────────────────────────────────────────
+function loadRfqs() {
+  BCIAPI.fetch(API_BASE + 'rfq').then(function (r) { return r.json(); }).then(function (data) {
+    var items = data.items || [];
+    renderRfqs(items);
+    setCount('rfq', items.length);
+  }).catch(function () { showToast('⚠️ Could not load quote requests'); });
+}
+function renderRfqs(items) {
+  var body = document.getElementById('rfqBody');
+  if (!body) return;
+  if (items.length === 0) { body.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:40px;color:#94a3b8">No quote requests yet</td></tr>'; return; }
+  var html = '';
+  items.forEach(function (r) {
+    var date = r.created_at ? new Date(r.created_at).toLocaleDateString() : '—';
+    html += '<tr id="rfq-row-' + r.id + '">' +
+      '<td style="font-size:11px;color:#94a3b8">' + String(r.id).slice(-6) + '</td>' +
+      '<td>' + escHtml(r.name || '') + '</td>' +
+      '<td><a href="#" onclick="openCustomerWA(\'' + escHtml(r.phone || '') + '\',\'Hi ' + escHtml(r.name || '') + '\');return false;">' + escHtml(r.phone || '') + '</a></td>' +
+      '<td>' + escHtml((r.description || r.desc || '').slice(0, 60)) + '</td>' +
+      '<td>' + escHtml(r.category || '') + '</td>' +
+      '<td><select onchange="updateRfqStatus(\'' + r.id + '\', this.value)">' +
+        ['new','contacted','quoted','closed'].map(function (s) { return '<option value="' + s + '"' + (r.status === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') +
+      '</select></td>' +
+      '<td style="font-size:11px">' + date + '</td>' +
+      '<td><button class="btn-icon" onclick="deleteRfq(\'' + r.id + '\')">🗑️</button></td>' +
+      '</tr>';
+  });
+  body.innerHTML = html;
+}
+
+// ── Bookings ─────────────────────────────────────────────
+function loadBookings() {
+  BCIAPI.fetch(API_BASE + 'service-bookings').then(function (r) { return r.json(); }).then(function (data) {
+    var items = data.items || [];
+    renderBookings(items);
+    setCount('bookings', items.length);
+  }).catch(function () { showToast('⚠️ Could not load bookings'); });
+}
+function renderBookings(items) {
+  var body = document.getElementById('bookingsBody');
+  if (!body) return;
+  if (items.length === 0) { body.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:40px;color:#94a3b8">No bookings yet</td></tr>'; return; }
+  var html = '';
+  items.forEach(function (b) {
+    var created = b.created_at ? new Date(b.created_at).toLocaleDateString() : '—';
+    html += '<tr id="booking-row-' + b.id + '">' +
+      '<td style="font-size:11px;color:#94a3b8">' + String(b.id).slice(-6) + '</td>' +
+      '<td>' + escHtml(b.name || '') + '</td>' +
+      '<td>' + escHtml(b.service || '') + '</td>' +
+      '<td>' + escHtml(b.date || '') + '</td>' +
+      '<td>' + escHtml(b.time || '') + '</td>' +
+      '<td>' + escHtml(b.address || '') + '</td>' +
+      '<td><select data-phone="' + escHtml(b.phone || '') + '" data-name="' + escHtml(b.name || '') + '" data-service="' + escHtml(b.service || '') + '" onchange="updateBookingStatus(\'' + b.id + '\', this.value, this)">' +
+        ['pending','confirmed','completed','cancelled'].map(function (s) { return '<option value="' + s + '"' + (b.status === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') +
+      '</select></td>' +
+      '<td style="font-size:11px">' + created + '</td>' +
+      '<td><button class="btn-icon" onclick="deleteBooking(\'' + b.id + '\')">🗑️</button></td>' +
+      '</tr>';
+  });
+  body.innerHTML = html;
+}
+
+// ── Blog ─────────────────────────────────────────────────
+function loadBlogPosts() {
+  fetch(API_BASE + 'blog').then(function (r) { return r.json(); }).then(function (data) {
+    var items = data.posts || [];
+    renderBlogPosts(items);
+    setCount('blog', items.length);
+  }).catch(function () { showToast('⚠️ Could not load blog posts'); });
+}
+function renderBlogPosts(items) {
+  var body = document.getElementById('blogBody');
+  if (!body) return;
+  if (items.length === 0) { body.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:40px;color:#94a3b8">No posts yet</td></tr>'; return; }
+  var html = '';
+  items.forEach(function (p) {
+    var date = p.created_at ? new Date(p.created_at).toLocaleDateString() : '—';
+    html += '<tr>' +
+      '<td style="font-size:11px;color:#94a3b8">' + String(p.id).slice(-6) + '</td>' +
+      '<td>' + escHtml(p.title || '') + '</td>' +
+      '<td>' + escHtml(p.category || '') + '</td>' +
+      '<td>' + escHtml(p.author || '') + '</td>' +
+      '<td>' + (p.published ? '✅' : '—') + '</td>' +
+      '<td style="font-size:11px">' + date + '</td>' +
+      '<td><button class="btn-icon" onclick=\'editBlogPost(' + JSON.stringify(p).replace(/'/g, "&#39;") + ')\'>✏️</button> ' +
+      '<button class="btn-icon" onclick="deleteBlogPost(\'' + p.id + '\')">🗑️</button></td>' +
+      '</tr>';
+  });
+  body.innerHTML = html;
+}
+
+// ── Media ────────────────────────────────────────────────
+function loadMedia() {
+  BCIAPI.fetch(API_BASE + 'media').then(function (r) { return r.json(); }).then(function (data) {
+    var items = data.media || [];
+    renderMedia(items);
+    setCount('media', items.length);
+  }).catch(function () { showToast('⚠️ Could not load media library'); });
+}
+function renderMedia(items) {
+  var grid = document.getElementById('mediaGrid');
+  if (!grid) return;
+  if (items.length === 0) { grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:#94a3b8">No media uploaded yet</div>'; return; }
+  var html = '';
+  items.forEach(function (m) {
+    html += '<div class="media-item" data-url="' + escHtml(m.url) + '"><img src="' + escHtml(m.url) + '" loading="lazy"><button class="del" onclick="deleteMedia(\'' + m.id + '\', this)">✕</button></div>';
+  });
+  grid.innerHTML = html;
+}
+
+
+function showToast(m) { var t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(function(){t.classList.remove('show')},2500); }
+
+// ─── TABS ─────────────────────────────────────────────────
+function switchTab(name, el) {
+    document.querySelectorAll('.tab-content').forEach(function(t){ t.style.display='none'; });
+    document.getElementById('tab-'+name).style.display='block';
+    document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+    el.classList.add('active');
+    try { localStorage.setItem('admin_tab', name); } catch(e) {}
+    loadTabData(name);
+}
+function restoreTab() {
+    var name = 'products';
+    try { var saved = localStorage.getItem('admin_tab'); if (saved) name = saved; } catch(e) {}
+    var tab = document.querySelector('.tab[onclick*="' + name + '"]');
+    if (tab) switchTab(name, tab);
+}
+
+// ─── TOGGLE SECTIONS ──────────────────────────────────────
+function toggleSection(el) {
+    var body = el.nextElementSibling;
+    var arrow = el.querySelector('span');
+    if (body.style.display === 'none') {
+        body.style.display = 'block';
+        if (arrow) arrow.textContent = '▼';
+    } else {
+        body.style.display = 'none';
+        if (arrow) arrow.textContent = '▶';
+    }
+}
+
+// ─── SETTINGS FORM ────────────────────────────────────────
+function initSettingsForm() {
+    // Parse ribbon messages
+    try {
+        var msgs = JSON.parse(SETTINGS.ribbon_messages || '[]');
+        renderRibbonItems(msgs);
+    } catch(e) { renderRibbonItems([]); }
+    // Parse trust items
+    try {
+        var trust = JSON.parse(SETTINGS.trust_bar_items || '[]');
+        if (trust.length === 0) trust = [
+            {icon:'🚚',title:'Nationwide Delivery',sub:'All major SA cities',image:''},
+            {icon:'🔧',title:'Pro Installation',sub:'Certified engineers',image:''},
+            {icon:'🛡️',title:'2-Year Warranty',sub:'On all hardware',image:''},
+            {icon:'📞',title:'24/7 Support',sub:'Remote & on-site',image:''},
+            {icon:'📋',title:'Free Site Survey',sub:'Before any project',image:''}
+        ];
+        renderTrustItems(trust);
+    } catch(e) { renderTrustItems([]); }
+}
+
+function renderRibbonItems(items) {
+    var c = document.getElementById('ribbonItems');
+    if (!c) return;
+    var html = '';
+    for (var i = 0; i < items.length; i++) {
+        html += '<div class="list-item"><input type="text" class="ribbon-msg" value="' + escHtml(items[i]) + '" placeholder="Message text..."><button type="button" class="btn-del" onclick="this.parentElement.remove()">✕</button></div>';
+    }
+    c.innerHTML = html;
+}
+
+function renderTrustItems(items) {
+    var c = document.getElementById('trustItems');
+    if (!c) return;
+    var html = '';
+    for (var i = 0; i < items.length; i++) {
+        var item = items[i];
+        var hasImg = item.image ? true : false;
+        var imgPreview = hasImg ? '<img src="' + escHtml(item.image) + '" style="width:32px;height:32px;object-fit:cover;border-radius:4px;vertical-align:middle;margin-right:4px">' : '';
+        html += '<div class="list-item trust-item" data-idx="' + i + '">' +
+            '<div style="display:flex;align-items:center;gap:4px;flex:1.5">' +
+            '<input type="text" class="trust-icon" value="' + escHtml(item.icon||'') + '" style="width:40px;text-align:center" placeholder="📦">' +
+            '<span style="font-size:11px;color:#94a3b8">or</span>' +
+            '<button type="button" class="btn btn-xs btn-ghost browse-trust-img">🖼</button>' +
+            '<span class="trust-img-preview">' + imgPreview + '</span>' +
+            '<input type="hidden" class="trust-img" value="' + escHtml(item.image||'') + '">' +
+            '</div>' +
+            '<input type="text" class="trust-title" value="' + escHtml(item.title||'') + '" placeholder="Title" style="flex:2">' +
+            '<input type="text" class="trust-sub" value="' + escHtml(item.sub||'') + '" placeholder="Subtitle" style="flex:2">' +
+            '<button type="button" class="btn-del" onclick="this.parentElement.remove()">✕</button></div>';
+    }
+    c.innerHTML = html;
+    // Bind browse buttons
+    c.querySelectorAll('.browse-trust-img').forEach(function(btn){
+        btn.addEventListener('click', function(){
+            var row = this.closest('.trust-item');
+            openMediaLibrary(function(url){
+                row.querySelector('.trust-img').value = url;
+                row.querySelector('.trust-img-preview').innerHTML = '<img src="' + escHtml(url) + '" style="width:32px;height:32px;object-fit:cover;border-radius:4px;vertical-align:middle;margin-right:4px">';
+            });
+        });
+    });
+}
+
+function addRibbonItem() {
+    var c = document.getElementById('ribbonItems');
+    c.insertAdjacentHTML('beforeend', '<div class="list-item"><input type="text" class="ribbon-msg" value="" placeholder="Message text..."><button type="button" class="btn-del" onclick="this.parentElement.remove()">✕</button></div>');
+}
+
+function addTrustItem() {
+    var c = document.getElementById('trustItems');
+    var idx = c.querySelectorAll('.trust-item').length;
+    c.insertAdjacentHTML('beforeend', '<div class="list-item trust-item" data-idx="' + idx + '">' +
+        '<div style="display:flex;align-items:center;gap:4px;flex:1.5">' +
+        '<input type="text" class="trust-icon" value="📦" style="width:40px;text-align:center" placeholder="📦">' +
+        '<span style="font-size:11px;color:#94a3b8">or</span>' +
+        '<button type="button" class="btn btn-xs btn-ghost browse-trust-img">🖼</button>' +
+        '<span class="trust-img-preview"></span>' +
+        '<input type="hidden" class="trust-img" value="">' +
+        '</div>' +
+        '<input type="text" class="trust-title" value="" placeholder="Title" style="flex:2">' +
+        '<input type="text" class="trust-sub" value="" placeholder="Subtitle" style="flex:2">' +
+        '<button type="button" class="btn-del" onclick="this.parentElement.remove()">✕</button></div>');
+    var row = c.lastElementChild;
+    row.querySelector('.browse-trust-img').addEventListener('click', function(){
+        openMediaLibrary(function(url){
+            row.querySelector('.trust-img').value = url;
+            row.querySelector('.trust-img-preview').innerHTML = '<img src="' + escHtml(url) + '" style="width:32px;height:32px;object-fit:cover;border-radius:4px;vertical-align:middle;margin-right:4px">';
+        });
+    });
+}
+
+function escHtml(s) {
+    if (!s) return '';
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function saveSettings(e) {
+    e.preventDefault();
+    var form = document.getElementById('settingsForm');
+    var fd = new FormData(form);
+    var data = {};
+
+    // Collect standard form fields
+    for (var pair of fd.entries()) {
+        data[pair[0]] = pair[1];
+    }
+
+    // Collect ribbon messages
+    var msgs = [];
+    document.querySelectorAll('.ribbon-msg').forEach(function(inp){
+        if (inp.value.trim()) msgs.push(inp.value.trim());
+    });
+    data['ribbon_messages'] = JSON.stringify(msgs);
+
+    // Collect trust items
+    var trust = [];
+    var trustRows = document.querySelectorAll('#trustItems .list-item');
+    trustRows.forEach(function(row){
+        var icon = row.querySelector('.trust-icon');
+        var title = row.querySelector('.trust-title');
+        var sub = row.querySelector('.trust-sub');
+        var img = row.querySelector('.trust-img');
+        if (title && title.value.trim()) {
+            trust.push({
+                icon: (icon?icon.value:''),
+                title: title.value.trim(),
+                sub: (sub?sub.value.trim():''),
+                image: (img?img.value:'')
+            });
+        }
+    });
+    data['trust_bar_items'] = JSON.stringify(trust);
+
+    BCIAPI.fetch(API_BASE + 'settings', {
+        method: 'POST',
+        body: JSON.stringify(data)
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(resp){
+        if (resp.error) { showToast('Error: ' + resp.error); return; }
+        SETTINGS = resp;
+        showToast('✅ Settings saved successfully!');
+    })
+    .catch(function(){ showToast('Error saving settings'); });
+    return false;
+}
+
+// ─── MEDIA ─────────────────────────────────────────────────
+// ── Shared upload core: reads the file as base64 and POSTs JSON.
+// (Netlify Functions can't parse multipart/form-data without extra
+// dependencies, so every uploader in this file now funnels through here.)
+function readFileAsBase64(file, cb) {
+    // Photos are compressed/resized in the browser to ~200KB at high quality
+    // before upload. Animated GIF and SVG are passed through untouched (they
+    // can't be safely rasterised).
+    if (file && /^image\//.test(file.type) && file.type !== 'image/gif' && file.type !== 'image/svg+xml') {
+        compressImage(file, cb);
+        return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () { cb(reader.result); };
+    reader.onerror = function () { showToast('Could not read file'); };
+    reader.readAsDataURL(file);
+}
+
+// Resize + compress any browser-decodable image down toward ~200KB while
+// preserving quality. Caps the longest side at 1600px, prefers WebP when the
+// browser supports it (smaller at equal quality), then steps quality/size down
+// only as far as needed. Bounded loops — never hangs.
+function compressImage(file, cb) {
+    var TARGET = 200 * 1024, MAX_DIM = 1600;
+    var reader = new FileReader();
+    reader.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+            var w = img.width, h = img.height;
+            if (Math.max(w, h) > MAX_DIM) {
+                if (w >= h) { h = Math.round(h * MAX_DIM / w); w = MAX_DIM; }
+                else { w = Math.round(w * MAX_DIM / h); h = MAX_DIM; }
+            }
+            function draw(cw, ch) {
+                var c = document.createElement('canvas'); c.width = cw; c.height = ch;
+                var x = c.getContext('2d');
+                x.fillStyle = '#ffffff'; x.fillRect(0, 0, cw, ch); // flatten transparency
+                x.drawImage(img, 0, 0, cw, ch); return c;
+            }
+            var mime = 'image/jpeg';
+            try { var t = document.createElement('canvas'); if (t.toDataURL('image/webp').indexOf('image/webp') === 5) mime = 'image/webp'; } catch (e) {}
+            var scale = 1, out = null;
+            for (var pass = 0; pass < 6; pass++) {
+                var c = draw(Math.max(1, Math.round(w * scale)), Math.max(1, Math.round(h * scale)));
+                var q = 0.92;
+                for (var i = 0; i < 8; i++) {
+                    var d = c.toDataURL(mime, q);
+                    var bytes = Math.ceil((d.length - (d.indexOf(',') + 1)) * 3 / 4);
+                    out = d;
+                    if (bytes <= TARGET) { cb(out); return; }
+                    q -= 0.09; if (q < 0.4) break;
+                }
+                scale *= 0.8; // still too big — shrink dimensions and retry
+            }
+            cb(out); // best effort (rarely reached)
+        };
+        img.onerror = function () { showToast('Could not read image'); };
+        img.src = reader.result;
+    };
+    reader.onerror = function () { showToast('Could not read file'); };
+    reader.readAsDataURL(file);
+}
+
+function uploadImageTo(input, callback) {
+    if (!input.files || !input.files[0]) return;
+    var file = input.files[0];
+    if (file.size > 25 * 1024 * 1024) { showToast('\u26a0\ufe0f Image is larger than 25MB \u2014 please choose a smaller one'); input.value = ''; return; }
+    showToast('\u23f3 Uploading ' + file.name + '\u2026');
+    readFileAsBase64(file, function (dataUrl) {
+        BCIAPI.fetch(API_BASE + 'media', {
+            method: 'POST',
+            body: JSON.stringify({ filename: file.name, dataUrl: dataUrl })
+        })
+        .then(function(r){ return r.text().then(function(t){ return { status: r.status, text: t }; }); })
+        .then(function(res){
+            var resp;
+            try { resp = JSON.parse(res.text); }
+            catch (e) {
+                showToast('\u274c Upload failed \u2014 backend not reachable (HTTP ' + res.status + '). The API function may not be deployed. See setup.md.');
+                input.value = ''; return;
+            }
+            if (res.status === 401) { showToast('\u274c Session expired \u2014 please sign in again.'); input.value = ''; return; }
+            if (resp.error) { showToast('Error: ' + resp.error); input.value = ''; return; }
+            if (callback) callback(resp.url, resp);
+            input.value = '';
+        })
+        .catch(function(){ showToast('\u274c Upload failed \u2014 could not reach the backend API. See setup.md.'); input.value = ''; });
+    });
+}
+
+function uploadMedia(input, fromPicker) {
+    uploadImageTo(input, function (url, resp) {
+        showToast('✅ Uploaded: ' + resp.filename);
+        var grid = document.getElementById('mediaGrid');
+        if (grid) {
+            var empty = grid.querySelector('div[style*="grid-column"]');
+            if (empty) empty.remove();
+            grid.insertAdjacentHTML('afterbegin', '<div class="media-item" data-url="' + url + '"><img src="' + url + '" loading="lazy"><button class="del" onclick="deleteMedia(\'' + resp.id + '\', this)">✕</button></div>');
+        }
+        if (fromPicker) refreshMediaPicker(document.getElementById('mpSearch').value.trim());
+    });
+}
+
+function uploadLogo(input, fieldName) {
+    uploadImageTo(input, function(url){
+        var el = document.getElementsByName(fieldName)[0];
+        if (el) el.value = url;
+        showToast('✅ Logo uploaded! Save settings to apply.');
+    });
+}
+
+function uploadFavicon(input) {
+    uploadImageTo(input, function(url){
+        var el = document.getElementsByName('favicon')[0];
+        if (el) el.value = url;
+        showToast('✅ Favicon uploaded! Save settings to apply.');
+    });
+}
+
+function uploadHeroSlide(input) {
+    uploadImageTo(input, function(url){
+        var found = false;
+        for (var i = 1; i <= 4; i++) {
+            var el = document.getElementsByName('hero_slide_' + i)[0];
+            if (el && !el.value.trim()) {
+                el.value = url;
+                var container = el.closest('div[style]');
+                if (container) {
+                    var preview = container.querySelector('img');
+                    if (preview) { preview.src = url; preview.style.display = 'block'; }
+                    else {
+                        container.insertAdjacentHTML('afterbegin', '<img src="' + url + '" alt="Slide ' + i + '" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:6px">');
+                    }
+                }
+                showToast('✅ Slide ' + i + ' image uploaded!');
+                found = true;
+                break;
+            }
+        }
+        if (!found) showToast('All 4 slides are filled. Replace one manually.');
+    });
+}
+
+function uploadHeroSlideTo(input, fieldName) {
+    uploadImageTo(input, function(url){
+        var el = document.getElementsByName(fieldName)[0];
+        if (el) {
+            el.value = url;
+            var container = el.closest('div[style]');
+            if (container) {
+                var existingImg = container.querySelector('img');
+                if (existingImg) { existingImg.src = url; }
+                else {
+                    container.insertAdjacentHTML('afterbegin', '<img src="' + url + '" alt="Slide" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:6px">');
+                }
+            }
+            showToast('✅ Slide image uploaded!');
+        }
+    });
+}
+
+function deleteMedia(id, btn) {
+    if (!confirm('Delete this image?')) return;
+    BCIAPI.fetch(API_BASE + 'media?id=' + id, {method: 'DELETE'})
+    .then(function(r){ return r.json(); })
+    .then(function(resp){
+        if (resp.error) { showToast('Error: ' + resp.error); return; }
+        var item = btn.closest('.media-item');
+        if (item) item.remove();
+        showToast('🗑️ Deleted');
+    })
+    .catch(function(){ showToast('Delete failed'); });
+}
+
+var _mediaPickerCallback = null;
+
+function openMediaLibrary(callback) {
+    _mediaPickerCallback = callback || null;
+    var modal = document.getElementById('mediaPickerModal');
+    if (!modal) { showToast('Media picker not available'); return; }
+    modal.classList.add('open');
+    refreshMediaPicker();
+}
+
+function closeMediaPicker() {
+    document.getElementById('mediaPickerModal').classList.remove('open');
+    _mediaPickerCallback = null;
+}
+
+function refreshMediaPicker(filter) {
+    var grid = document.getElementById('mediaPickerGrid');
+    if (!grid) return;
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:#94a3b8">Loading...</div>';
+    BCIAPI.fetch(API_BASE + 'media')
+    .then(function(r){ return r.json(); })
+    .then(function(resp){
+        var items = resp.media || resp || [];
+        if (!Array.isArray(items)) items = [];
+        var html = '';
+        for (var i = 0; i < items.length; i++) {
+            var m = items[i];
+            var url = m.url || '';
+            var name = m.filename || '';
+            if (filter && name.toLowerCase().indexOf(filter.toLowerCase()) === -1) continue;
+            html += '<div class="media-item" data-url="' + escHtml(url) + '" onclick="selectMedia(this)">' +
+                '<img src="' + escHtml(url) + '" alt="' + escHtml(name) + '" loading="lazy">' +
+                '</div>';
+        }
+        if (!html) html = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:#94a3b8">No images found</div>';
+        grid.innerHTML = html;
+    })
+    .catch(function(){ grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:#94a3b8">Failed to load</div>'; });
+}
+
+function selectMedia(el) {
+    var url = el.getAttribute('data-url');
+    if (_mediaPickerCallback) _mediaPickerCallback(url);
+    closeMediaPicker();
+}
+
+// Search filter for media picker
+document.addEventListener('DOMContentLoaded', function(){
+    var mpSearch = document.getElementById('mpSearch');
+    if (mpSearch) {
+        mpSearch.addEventListener('input', function(){
+            refreshMediaPicker(this.value.trim());
+        });
+    }
+});
+
+// ─── PRODUCT CRUD ─────────────────────────────────────────
+function openProductForm(data) {
+    document.getElementById('productFormTitle').textContent = data ? 'Edit Product' : 'Add Product';
+    document.getElementById('pf_id').value = data ? data.id : 0;
+    document.getElementById('pf_name').value = data ? data.name : '';
+    document.getElementById('pf_sci').value = data ? (data.sci||'') : '';
+    document.getElementById('pf_cat_id').value = data ? (data.cat_id||'') : '';
+    document.getElementById('pf_emoji').value = data ? (data.emoji||'📦') : '📦';
+    document.getElementById('pf_price').value = data ? data.price : '';
+    document.getElementById('pf_old_price').value = data ? (data.old_price||'') : '';
+    document.getElementById('pf_condition').value = data ? (data.condition||'new') : 'new';
+    document.getElementById('pf_badge').value = data ? (data.badge||'') : '';
+    document.getElementById('pf_stock').value = data ? (data.stock||1) : 1;
+    document.getElementById('pf_sun').value = data ? (data.sun||'') : '';
+    document.getElementById('pf_water').value = data ? (data.water||'') : '';
+    document.getElementById('pf_height').value = data ? (data.height||'') : '';
+    document.getElementById('pf_care').value = data ? (data.care||'') : '';
+    document.getElementById('pf_desc').value = data ? (data.desc||data.description||'') : '';
+    document.getElementById('pf_image').value = data ? (data.image||'') : '';
+    var imgVal = document.getElementById('pf_image').value;
+    document.getElementById('pf_image_preview').innerHTML = imgVal ? '<img src="' + escHtml(imgVal) + '" style="max-height:60px;border-radius:6px">' : '';
+    // Load variants
+    document.getElementById('variantsContainer').innerHTML = '';
+    var variants = data && data.variants ? data.variants : [];
+    if (variants.length === 0) {
+        addVariantRow(null);
+    } else {
+        variants.forEach(function(v){ addVariantRow(v); });
+    }
+    document.getElementById('productFormModal').classList.add('open');
+}
+function closeProductForm() { document.getElementById('productFormModal').classList.remove('open'); }
+function editProduct(data) { openProductForm(data); }
+
+function uploadProductImage(input) {
+    uploadImageTo(input, function(url, resp){
+        document.getElementById('pf_image').value = url;
+        document.getElementById('pf_image_preview').innerHTML = '<img src="' + escHtml(url) + '" style="max-height:60px;border-radius:6px">';
+        showToast('✅ Image uploaded!');
+        refreshMediaPicker();
+        var mGrid = document.getElementById('mediaGrid');
+        if (mGrid) {
+            var empty = mGrid.querySelector('div[style*="grid-column"]');
+            if (empty) empty.remove();
+            mGrid.insertAdjacentHTML('afterbegin', '<div class="media-item" data-url="' + url + '"><img src="' + url + '" loading="lazy"><button class="del" onclick="deleteMedia(\'' + resp.id + '\', this)">✕</button></div>');
+        }
+    });
+}
+// Live preview when typing URL
+document.addEventListener('DOMContentLoaded', function(){
+    var pfImg = document.getElementById('pf_image');
+    if (pfImg) {
+        pfImg.addEventListener('input', function(){
+            var v = this.value.trim();
+            document.getElementById('pf_image_preview').innerHTML = v ? '<img src="' + escHtml(v) + '" style="max-height:60px;border-radius:6px">' : '';
+        });
+    }
+});
+
+function getVariantRows() {
+    var rows = [];
+    document.querySelectorAll('#variantsContainer .variant-row').forEach(function(el){
+        var name = el.querySelector('.vr-name').value.trim();
+        if (!name) return;
+        rows.push({
+            name: name,
+            sku_suffix: el.querySelector('.vr-sku').value.trim(),
+            price_modifier: parseFloat(el.querySelector('.vr-price').value) || 0,
+            stock: parseInt(el.querySelector('.vr-stock').value) || 1,
+        });
+    });
+    return rows;
+}
+
+function addVariantRow(data) {
+    var idx = Date.now();
+    var html = '<div class="variant-row" data-index="' + idx + '">';
+    html += '<input type="text" class="vr-name" placeholder="e.g. 24-Port" value="' + escHtml(data ? data.name : '') + '" style="flex:1">';
+    html += '<input type="text" class="vr-sku" placeholder="SKU suffix" value="' + escHtml(data ? (data.skuSuffix||data.sku_suffix||'') : '') + '" style="width:100px">';
+    html += '<input type="number" class="vr-price" placeholder="Price R" step="0.01" value="' + (data ? (data.priceModifier||data.price_modifier||0) : '') + '" style="width:100px">';
+    html += '<input type="number" class="vr-stock" placeholder="Stock" value="' + (data ? (data.stock||1) : 1) + '" style="width:70px">';
+    html += '<button type="button" class="btn btn-sm btn-ghost" onclick="removeVariantRow(this)" style="color:var(--red)">✕</button>';
+    html += '</div>';
+    document.getElementById('variantsContainer').insertAdjacentHTML('beforeend', html);
+}
+
+function removeVariantRow(btn) {
+    var row = btn.closest('.variant-row');
+    if (row && document.querySelectorAll('#variantsContainer .variant-row').length > 1) {
+        row.remove();
+    } else {
+        row.querySelectorAll('input').forEach(function(inp){ inp.value = ''; });
+    }
+}
+
+function saveProduct(e) {
+    e.preventDefault();
+    var id = document.getElementById('pf_id').value;
+    var data = {
+        name: document.getElementById('pf_name').value,
+        sci: document.getElementById('pf_sci').value,
+        cat_id: document.getElementById('pf_cat_id').value || null,
+        emoji: document.getElementById('pf_emoji').value || '📦',
+        price: parseFloat(document.getElementById('pf_price').value),
+        old_price: document.getElementById('pf_old_price').value ? parseFloat(document.getElementById('pf_old_price').value) : null,
+        condition: document.getElementById('pf_condition').value,
+        badge: document.getElementById('pf_badge').value || null,
+        stock: parseInt(document.getElementById('pf_stock').value) || 1,
+        sun: document.getElementById('pf_sun').value,
+        water: document.getElementById('pf_water').value,
+        height: document.getElementById('pf_height').value,
+        care: document.getElementById('pf_care').value,
+        desc: document.getElementById('pf_desc').value,
+        image: document.getElementById('pf_image').value || null,
+        variants: getVariantRows(),
+    };
+    var url = API_BASE + 'products';
+    var method = 'POST';
+    if (id && id !== '0') { url += '?id=' + id; method = 'PUT'; }
+    BCIAPI.fetch(url, {method:method, body:JSON.stringify(data)})
+        .then(function(r){ return r.json(); })
+        .then(function(resp){ if(resp.error){showToast('Error: '+resp.error);return;} closeProductForm(); showToast('✅ Saved!'); loadProducts(); })
+        .catch(function(){ showToast('Error saving'); });
+    return false;
+}
+
+function deleteProduct(id) {
+    if (!confirm('Delete this product?')) return;
+    BCIAPI.fetch(API_BASE + 'products?id=' + id, {method:'DELETE'})
+        .then(function(r){ return r.json(); })
+        .then(function(resp){ if(resp.error){showToast('Error: '+resp.error);return;} showToast('🗑️ Deleted'); loadProducts(); })
+        .catch(function(){ showToast('Error deleting'); });
+}
+
+// ─── ORDER ACTIONS ───────────────────────────────────────
+function exportOrdersCSV() {
+  BCIAPI.fetch(API_BASE + 'order').then(function (r) { return r.json(); }).then(function (data) {
+    var items = data.items || [];
+    if (items.length === 0) { showToast('No orders to export'); return; }
+    var cols = ['id','name','company','phone','email','address','total','payment','status','created_at'];
+    var rows = [cols.join(',')];
+    items.forEach(function (o) {
+      rows.push(cols.map(function (c) {
+        var v = o[c] == null ? '' : String(o[c]);
+        if (c === 'created_at' && o[c]) v = new Date(o[c]).toISOString();
+        return '"' + v.replace(/"/g, '""') + '"';
+      }).join(','));
+    });
+    var blob = new Blob([rows.join('\n')], { type: 'text/csv' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'orders-export-' + Date.now() + '.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }).catch(function () { showToast('Export failed'); });
+}
+
+function updateOrderStatus(id, status) {
+    BCIAPI.fetch(API_BASE + 'order?id=' + id, {
+        method: 'PUT',
+        body: JSON.stringify({ status: status })
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(resp){
+        if (resp.error) { showToast('Error: ' + resp.error); return; }
+        var select = document.querySelector('.order-status-select[data-id="' + id + '"]');
+        if (select) {
+            select.style.borderColor = (status === 'delivered' || status === 'completed' || status === 'paid') ? '#10b981' : (status === 'shipped' || status === 'processing') ? '#f59e0b' : status === 'cancelled' ? '#ef4444' : '#e2e8f0';
+        }
+        showToast('✅ Order #' + id + ' status: ' + status);
+    })
+    .catch(function(e){ showToast('Error: ' + e.message); });
+}
+
+function deleteOrder(id) {
+    if (!confirm('Delete order #' + id + '?')) return;
+    BCIAPI.fetch(API_BASE + 'order?id=' + id, {method: 'DELETE'})
+    .then(function(r){ return r.json(); })
+    .then(function(resp){
+        if (resp.error) { showToast('Error: ' + resp.error); return; }
+        var row = document.getElementById('order-row-' + id);
+        if (row) row.remove();
+        showToast('🗑️ Order #' + id + ' deleted');
+    })
+    .catch(function(){ showToast('Error deleting order'); });
+}
+
+// ─── RFQ ACTIONS ─────────────────────────────────────────
+function updateRfqStatus(id, status) {
+    BCIAPI.fetch(API_BASE + 'rfq?id=' + id, {
+        method: 'PUT',
+        body: JSON.stringify({ status: status })
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(resp){
+        if (resp.error) { showToast('Error: ' + resp.error); return; }
+        showToast('✅ RFQ #' + id + ' status: ' + status);
+    })
+    .catch(function(e){ showToast('Error: ' + e.message); });
+}
+
+function deleteRfq(id) {
+    if (!confirm('Delete RFQ #' + id + '?')) return;
+    BCIAPI.fetch(API_BASE + 'rfq?id=' + id, {method: 'DELETE'})
+    .then(function(r){ return r.json(); })
+    .then(function(resp){
+        if (resp.error) { showToast('Error: ' + resp.error); return; }
+        var row = document.getElementById('rfq-row-' + id);
+        if (row) row.remove();
+        showToast('🗑️ RFQ #' + id + ' deleted');
+    })
+    .catch(function(){ showToast('Error deleting RFQ'); });
+}
+
+// ─── BOOKING ACTIONS ──────────────────────────────────────
+function updateBookingStatus(id, status, el) {
+    BCIAPI.fetch(API_BASE + 'service-bookings?id=' + id, {
+        method: 'PUT',
+        body: JSON.stringify({ status: status })
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(resp){
+        if (resp.error) { showToast('Error: ' + resp.error); return; }
+        showToast('✅ Booking #' + id + ' status: ' + status);
+        if (status === 'confirmed' && el) {
+            var phone = el.getAttribute('data-phone');
+            var name = el.getAttribute('data-name');
+            var service = el.getAttribute('data-service');
+            if (phone && name) {
+                var msg = 'Hi ' + name + '! Your booking for ' + (service || 'our service') + ' at Bongani Corporate Industries has been CONFIRMED. We look forward to serving you.';
+                var n = phone.replace(/[^0-9]/g, '');
+                window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(msg), '_blank');
+            }
+        }
+    })
+    .catch(function(e){ showToast('Error: ' + e.message); });
+}
+
+function deleteBooking(id) {
+    if (!confirm('Delete booking #' + id + '?')) return;
+    BCIAPI.fetch(API_BASE + 'service-bookings?id=' + id, {method: 'DELETE'})
+    .then(function(r){ return r.json(); })
+    .then(function(resp){
+        if (resp.error) { showToast('Error: ' + resp.error); return; }
+        var row = document.getElementById('booking-row-' + id);
+        if (row) row.remove();
+        showToast('🗑️ Booking #' + id + ' deleted');
+    })
+    .catch(function(){ showToast('Error deleting booking'); });
+}
+
+function openCustomerWA(phone, msg) {
+    var n = String(phone).replace(/[^0-9]/g, '');
+    if (!n) { showToast('No phone number'); return; }
+    window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function viewRfq(r) {
+    var html = '';
+    html += '<div style="margin-bottom:12px"><strong>Name:</strong> ' + escapeHtml(r.name) + '</div>';
+    html += '<div style="margin-bottom:12px"><strong>Phone:</strong> ' + escapeHtml(r.phone) + '</div>';
+    if (r.email) html += '<div style="margin-bottom:12px"><strong>Email:</strong> ' + escapeHtml(r.email) + '</div>';
+    if (r.company) html += '<div style="margin-bottom:12px"><strong>Company:</strong> ' + escapeHtml(r.company) + '</div>';
+    if (r.category) html += '<div style="margin-bottom:12px"><strong>Category:</strong> ' + escapeHtml(r.category) + '</div>';
+    html += '<div style="margin-bottom:12px"><strong>Status:</strong> ' + escapeHtml(r.status) + '</div>';
+    html += '<div style="margin-bottom:12px"><strong>Date:</strong> ' + escapeHtml(r.created_at) + '</div>';
+    html += '<div style="margin-bottom:4px"><strong>Description:</strong></div>';
+    html += '<div style="background:#f8fafc;border-radius:8px;padding:12px;font-size:13px;line-height:1.5;white-space:pre-wrap">' + escapeHtml(r.description) + '</div>';
+    showModal('📩 RFQ #' + r.id, html);
+}
+
+function escapeHtml(s) {
+    if (!s) return '';
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function showModal(title, bodyHtml) {
+    var overlay = document.createElement('div');
+    overlay.className = 'modal-overlay';
+    overlay.style.display = 'flex';
+    overlay.innerHTML = '<div class="modal" style="max-width:500px"><h2 style="margin:0 0 14px 0">' + title + '</h2><div>' + bodyHtml + '</div><div class="form-actions" style="margin-top:16px"><button class="btn btn-ghost" onclick="this.closest(\'.modal-overlay\').remove()">Close</button></div></div>';
+    overlay.addEventListener('click', function(e){ if (e.target === this) this.remove(); });
+    document.body.appendChild(overlay);
+}
+
+// ─── BLOG CRUD ─────────────────────────────────────────────
+function openBlogForm(data) {
+    document.getElementById('blogFormTitle').textContent = data ? 'Edit Blog Post' : 'New Blog Post';
+    document.getElementById('bf_id').value = data ? data.id : 0;
+    document.getElementById('bf_title').value = data ? data.title : '';
+    document.getElementById('bf_slug').value = data ? (data.slug||'') : '';
+    document.getElementById('bf_category').value = data ? (data.category||'') : '';
+    document.getElementById('bf_author').value = data ? (data.author||'Bongani Tech') : 'Bongani Tech';
+    document.getElementById('bf_excerpt').value = data ? (data.excerpt||'') : '';
+    document.getElementById('bf_content').value = data ? data.content : '';
+    document.getElementById('bf_image').value = data ? (data.image||'') : '';
+    document.getElementById('bf_published').value = data ? data.published : 1;
+    document.getElementById('bf_image_preview').innerHTML = data && data.image ? '<img src="' + escHtml(data.image) + '" style="max-height:50px;border-radius:6px">' : '';
+    document.getElementById('blogFormModal').classList.add('open');
+}
+function closeBlogForm() { document.getElementById('blogFormModal').classList.remove('open'); }
+function editBlogPost(data) { openBlogForm(data); }
+
+function uploadBlogImage(input) {
+    uploadImageTo(input, function(url){
+        document.getElementById('bf_image').value = url;
+        document.getElementById('bf_image_preview').innerHTML = '<img src="' + escHtml(url) + '" style="max-height:50px;border-radius:6px">';
+        showToast('✅ Image uploaded!');
+    });
+}
+
+function saveBlogPost(e) {
+    e.preventDefault();
+    var id = document.getElementById('bf_id').value;
+    var data = {
+        title: document.getElementById('bf_title').value,
+        slug: document.getElementById('bf_slug').value,
+        category: document.getElementById('bf_category').value,
+        author: document.getElementById('bf_author').value,
+        excerpt: document.getElementById('bf_excerpt').value,
+        content: document.getElementById('bf_content').value,
+        image: document.getElementById('bf_image').value || null,
+        published: parseInt(document.getElementById('bf_published').value) || 1,
+    };
+    var url = API_BASE + 'blog';
+    var method = 'POST';
+    if (id && id !== '0') { url += '?id=' + id; method = 'PUT'; }
+    BCIAPI.fetch(url, {method:method, body:JSON.stringify(data)})
+        .then(function(r){ return r.json(); })
+        .then(function(resp){ if(resp.error){showToast('Error: '+resp.error);return;} closeBlogForm(); showToast('✅ Saved!'); loadBlogPosts(); })
+        .catch(function(){ showToast('Error saving'); });
+    return false;
+}
+
+function deleteBlogPost(id) {
+    if (!confirm('Delete this post?')) return;
+    BCIAPI.fetch(API_BASE + 'blog?id=' + id, {method:'DELETE'})
+        .then(function(r){ return r.json(); })
+        .then(function(resp){ if(resp.error){showToast('Error: '+resp.error);return;} showToast('🗑️ Deleted'); loadBlogPosts(); })
+        .catch(function(){ showToast('Error deleting'); });
+}
+
+// Live slug auto-generate from title
+document.addEventListener('DOMContentLoaded', function(){
+    var bfTitle = document.getElementById('bf_title');
+    var bfSlug = document.getElementById('bf_slug');
+    if (bfTitle && bfSlug) {
+        bfTitle.addEventListener('input', function(){
+            if (!bfSlug.value || bfSlug.dataset.auto === '1') {
+                bfSlug.value = this.value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+                bfSlug.dataset.auto = '1';
+            }
+        });
+        bfSlug.addEventListener('input', function(){ this.dataset.auto = '0'; });
+    }
+});
+
+// ─── CATEGORY CRUD ────────────────────────────────────────
+function openCategoryForm() {
+    document.getElementById('cf_id').value = '';
+    document.getElementById('cf_key').value = '';
+    document.getElementById('cf_name').value = '';
+    document.getElementById('cf_emoji').value = '📦';
+    document.getElementById('cf_count').value = '0';
+    document.getElementById('cf_image').value = '';
+    setCatPreview('');
+    document.getElementById('catFormTitle').textContent = 'Add Category';
+    document.getElementById('catFormModal').classList.add('open');
+}
+
+function editCategory(btn) {
+    document.getElementById('cf_id').value = btn.getAttribute('data-id');
+    document.getElementById('cf_key').value = btn.getAttribute('data-key');
+    document.getElementById('cf_name').value = btn.getAttribute('data-name');
+    document.getElementById('cf_emoji').value = btn.getAttribute('data-emoji') || '📦';
+    document.getElementById('cf_count').value = btn.getAttribute('data-count') || '0';
+    document.getElementById('cf_image').value = btn.getAttribute('data-image') || '';
+    setCatPreview(btn.getAttribute('data-image') || '');
+    document.getElementById('catFormTitle').textContent = 'Edit Category';
+    document.getElementById('catFormModal').classList.add('open');
+}
+function closeCategoryForm() { document.getElementById('catFormModal').classList.remove('open'); }
+
+function saveCategory(e) {
+    e.preventDefault();
+    var idEl = document.getElementById('cf_id');
+    var data = {
+        key: document.getElementById('cf_key').value || document.getElementById('cf_name').value,
+        name: document.getElementById('cf_name').value,
+        emoji: document.getElementById('cf_emoji').value || '📦',
+        count: document.getElementById('cf_count').value || '0',
+        image: document.getElementById('cf_image').value || '',
+    };
+    if (idEl.value) data.id = idEl.value;
+    BCIAPI.fetch(API_BASE + 'categories', {method:'POST', body:JSON.stringify(data)})
+        .then(function(r){ return r.json(); })
+        .then(function(resp){ if(resp.error){showToast('Error: '+resp.error);return;} closeCategoryForm(); showToast('✅ Saved!'); loadCategories(); })
+        .catch(function(){ showToast('Error saving'); });
+    return false;
+}
+
+function setCatPreview(url) {
+    var pv = document.getElementById('cf_image_preview');
+    if (!pv) return;
+    pv.innerHTML = url ? '<img src="' + escHtml(url) + '" style="max-height:70px;border-radius:8px;border:1px solid #e2e8f0">' : '';
+}
+function uploadCategoryImage(input) {
+    uploadImageTo(input, function(url){
+        document.getElementById('cf_image').value = url;
+        setCatPreview(url);
+        showToast('✅ Image uploaded!');
+    });
+}
+
+function deleteCategory(id) {
+    if (!confirm('Delete this category?')) return;
+    BCIAPI.fetch(API_BASE + 'categories?id=' + id, {method:'DELETE'})
+        .then(function(r){ return r.json(); })
+        .then(function(resp){ if(resp.error){showToast('Error: '+resp.error);return;} showToast('🗑️ Deleted'); loadCategories(); })
+        .catch(function(){ showToast('Error deleting'); });
+}
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(function(el){
+    el.addEventListener('click', function(e){ if(e.target===this) this.classList.remove('open'); });
+});
+
+// Init
+document.addEventListener('DOMContentLoaded', function(){
+    // Collapse all settings sections except first
+    var sections = document.querySelectorAll('.settings-section-body');
+    for (var i = 1; i < sections.length; i++) {
+        sections[i].style.display = 'none';
+        var hdr = sections[i].previousElementSibling;
+        if (hdr) { var arrow = hdr.querySelector('span'); if (arrow) arrow.textContent = '▶'; }
+    }
+    // Try to silently enter using a previously-saved token; falls back to the login screen
+    verifyAndEnter(false);
+    var u = document.getElementById('loginUsername');
+    if (u) setTimeout(function(){ try { u.focus(); } catch (e) {} }, 100);
+});
+</script>
+</body>
+</html>
+

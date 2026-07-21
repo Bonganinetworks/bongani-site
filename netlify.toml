@@ -1,0 +1,72 @@
+# ============================================================
+# Netlify Configuration — Bongani Corporate Industries
+# ============================================================
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# ── Environment Variables (set these in Netlify Dashboard > Environment Variables)
+# BCI_ADMIN_SECRET = your-secret-token-here
+
+# ── Security Headers ──────────────────────────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = "default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; frame-src https://streamable.com https://www.youtube.com https://player.vimeo.com;"
+
+# ── HTML files: no-cache for fresh deploys ────────────────
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# ── API CORS headers ──────────────────────────────────────
+[[headers]]
+  for = "/.netlify/functions/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "GET, POST, PUT, DELETE, OPTIONS"
+    Access-Control-Allow-Headers = "Content-Type, X-Admin-Token"
+
+# ── Clean URL routing ─────────────────────────────────────
+[[redirects]]
+  from = "/shop"
+  to = "/shop.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
+
+[[redirects]]
+  from = "/store"
+  to = "/shop.html"
+  status = 200
+
+# Legacy — old bongani.html path now becomes homepage
+[[redirects]]
+  from = "/bongani.html"
+  to = "/index.html"
+  status = 301
+
+# API proxy — cleaner URL
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+# 404 fallback
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 404
