@@ -77,16 +77,57 @@ const SENSITIVE_SETTING_KEYS = [
 ];
 
 // ── Storage helpers ─────────────────────────────────────────────────────────
-function store() {
-  const gs = loadGetStore();
-  return gs({ name: STORE_NAME, consistency: 'strong' });
+// Netlify normally injects the Blobs credentials automatically. On some deploys
+// that injection doesn't happen and the SDK throws MissingBlobsEnvironmentError.
+// Netlify's own error text says the fix is to supply siteID + token manually, so
+// we read those from environment variables and transparently retry. Automatic
+// mode is always tried first; the manual credentials are only a fallback.
+function manualCreds() {
+  const siteID = process.env.BCI_SITE_ID || process.env.NETLIFY_SITE_ID || process.env.SITE_ID || '';
+  const token = process.env.BCI_NETLIFY_TOKEN || process.env.NETLIFY_API_TOKEN ||
+                process.env.NETLIFY_AUTH_TOKEN || process.env.NETLIFY_BLOBS_TOKEN || '';
+  return (siteID && token) ? { siteID: siteID, token: token } : null;
 }
+
+function isBlobsEnvError(err) {
+  if (!err) return false;
+  if (err.name === 'MissingBlobsEnvironmentError') return true;
+  const m = String(err.message || '');
+  return m.indexOf('has not been configured to use Netlify Blobs') !== -1 ||
+         m.indexOf('environment has not been configured') !== -1;
+}
+
+function buildStore(useManual) {
+  const gs = loadGetStore();
+  const opts = { name: STORE_NAME, consistency: 'strong' };
+  if (useManual) {
+    const c = manualCreds();
+    if (c) { opts.siteID = c.siteID; opts.token = c.token; }
+  }
+  return gs(opts);
+}
+
+// Runs a storage operation, retrying once with explicit credentials if the
+// automatic Blobs environment isn't available.
+async function withStore(fn) {
+  try {
+    return await fn(buildStore(false));
+  } catch (err) {
+    if (isBlobsEnvError(err) && manualCreds()) {
+      return await fn(buildStore(true));
+    }
+    throw err;
+  }
+}
+
+function store() { return buildStore(false); }
+
 async function readCollection(key, fallback) {
-  const data = await store().get(key, { type: 'json' });
+  const data = await withStore(function (st) { return st.get(key, { type: 'json' }); });
   return data == null ? fallback : data;
 }
 async function writeCollection(key, value) {
-  await store().setJSON(key, value);
+  await withStore(function (st) { return st.setJSON(key, value); });
   return value;
 }
 
@@ -538,18 +579,29 @@ exports.handler = async (event) => {
       case 'media':           return await handleMedia(method, id, query, body, authed);
       case 'settings':        return await handleSettings(method, query, body, authed);
       case 'health': {
-        var blobsOk = false, blobsError = null;
+        var blobsOk = false, blobsError = null, mode = 'auto';
         try {
-          var hs = store();
-          await hs.setJSON('__healthcheck__', { ts: Date.now() });
-          var v = await hs.get('__healthcheck__', { type: 'json' });
+          await writeCollection('__healthcheck__', { ts: Date.now() });
+          var v = await readCollection('__healthcheck__', null);
           blobsOk = !!v;
+          if (manualCreds()) mode = 'auto-or-manual';
         } catch (e) { blobsError = (e && e.message) ? e.message.split('\n')[0] : String(e); }
+        var creds = manualCreds();
         return ok({
-          ok: true, ts: Date.now(), blobs: blobsOk,
-          blobsError: blobsError,
-          hint: blobsOk ? 'Backend and database are working.'
-                        : 'Database (Netlify Blobs) is NOT available. Redeploy via GitHub — drag-and-drop deploys cannot run Netlify Blobs.'
+          ok: true, ts: Date.now(), blobs: blobsOk, blobsError: blobsError,
+          storeMode: mode,
+          env: {
+            hasSiteId: !!(process.env.BCI_SITE_ID || process.env.NETLIFY_SITE_ID || process.env.SITE_ID),
+            hasToken: !!(process.env.BCI_NETLIFY_TOKEN || process.env.NETLIFY_API_TOKEN || process.env.NETLIFY_AUTH_TOKEN || process.env.NETLIFY_BLOBS_TOKEN),
+            manualCredsReady: !!creds,
+            context: process.env.CONTEXT || null,
+            deployId: process.env.DEPLOY_ID || null
+          },
+          hint: blobsOk
+            ? 'Backend and database are working.'
+            : (creds
+                ? 'Blobs still unavailable even with manual credentials — check that the token is a valid Netlify Personal Access Token and the Site ID is correct.'
+                : 'Database not available. Add environment variables BCI_SITE_ID and BCI_NETLIFY_TOKEN in Netlify (Site settings > Environment variables), then redeploy. See setup.md.')
         });
       }
       default:                return notFound('Unknown endpoint: /api/' + resource);
@@ -561,7 +613,7 @@ exports.handler = async (event) => {
       return json(503, { error: 'Backend dependency missing (' + emsg + '). The Netlify build did not install dependencies. Redeploy from GitHub so npm install runs.' });
     }
     if ((err && err.name === 'MissingBlobsEnvironmentError') || emsg.indexOf('Blobs') !== -1) {
-      return json(503, { error: 'Database unavailable: Netlify Blobs is not configured on this deploy. This is expected with drag-and-drop deploys. Please redeploy the site via GitHub (see setup.md) — the database will then work and login/uploads will succeed.' });
+      return json(503, { error: 'Database unavailable: Netlify Blobs is not configured on this deploy. FIX: in Netlify go to Site configuration > Environment variables and add BCI_SITE_ID (your Site ID) and BCI_NETLIFY_TOKEN (a Netlify personal access token), then redeploy. Open /diagnose.html on your site for step-by-step help.' });
     }
     return serverError('Unexpected server error');
   }
