@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Backend Diagnostic — Bongani Corporate Industries</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:24px}
+  .wrap{max-width:760px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 4px}
+  p.sub{color:#64748b;margin:0 0 20px;font-size:14px}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;margin-bottom:14px}
+  .row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f1f5f9;font-size:14px}
+  .row:last-child{border-bottom:none}
+  .dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px;margin-top:5px;background:#cbd5e1}
+  .dot.ok{background:#10b981}.dot.bad{background:#ef4444}.dot.warn{background:#f59e0b}
+  .k{font-weight:600;min-width:190px}
+  .v{color:#475569;word-break:break-word;flex:1}
+  code{background:#f1f5f9;padding:2px 6px;border-radius:5px;font-size:13px}
+  .verdict{padding:16px;border-radius:12px;font-size:15px;line-height:1.55}
+  .verdict.good{background:#ecfdf5;border:1px solid #a7f3d0}
+  .verdict.bad{background:#fef2f2;border:1px solid #fecaca}
+  .verdict h2{margin:0 0 8px;font-size:17px}
+  ol{margin:8px 0 0 18px;padding:0}li{margin:5px 0}
+  button{background:#1e40af;color:#fff;border:none;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;font-size:14px}
+  a{color:#1e40af}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🩺 Backend Diagnostic</h1>
+  <p class="sub">This page checks whether your Netlify Function and database are working, and tells you exactly what to fix.</p>
+
+  <div class="card" id="results"><div class="row"><span class="dot"></span><span class="k">Running checks…</span></div></div>
+  <div id="verdict"></div>
+  <div style="margin-top:16px"><button onclick="run()">Run checks again</button></div>
+</div>
+
+<script>
+var BASES = ['/api/', '/.netlify/functions/api/'];
+var rows = [];
+
+function addRow(state, key, val) {
+  rows.push({ state: state, key: key, val: val });
+  var html = '';
+  for (var i = 0; i < rows.length; i++) {
+    html += '<div class="row"><span class="dot ' + rows[i].state + '"></span>' +
+            '<span class="k">' + rows[i].key + '</span>' +
+            '<span class="v">' + rows[i].val + '</span></div>';
+  }
+  document.getElementById('results').innerHTML = html;
+}
+
+function probe(base) {
+  return fetch(base + 'health', { cache: 'no-store' })
+    .then(function (r) {
+      var ct = r.headers.get('content-type') || '';
+      return r.text().then(function (t) {
+        return { base: base, status: r.status, ct: ct, text: t };
+      });
+    })
+    .catch(function (e) { return { base: base, error: e.message }; });
+}
+
+function run() {
+  rows = [];
+  document.getElementById('verdict').innerHTML = '';
+  addRow('', 'Site address', location.origin);
+
+  Promise.all(BASES.map(probe)).then(function (results) {
+    var working = null;
+    var health = null;
+
+    results.forEach(function (res) {
+      var label = 'Endpoint <code>' + res.base + 'health</code>';
+      if (res.error) { addRow('bad', label, 'Network error: ' + res.error); return; }
+      var isJson = res.ct.indexOf('json') !== -1;
+      if (res.status === 200 && isJson) {
+        var d = null;
+        try { d = JSON.parse(res.text); } catch (e) {}
+        if (d && d.ok) {
+          addRow('ok', label, 'Responding correctly (JSON)');
+          if (!working) { working = res.base; health = d; }
+          return;
+        }
+      }
+      var looksHtml = res.text.indexOf('<') === 0 || res.ct.indexOf('html') !== -1;
+      addRow('bad', label, 'HTTP ' + res.status + ' — ' +
+        (looksHtml ? 'returned a web page instead of data (the function is not answering here)' : 'unexpected reply'));
+    });
+
+    if (working) {
+      addRow('ok', 'Backend function', 'DEPLOYED and reachable at <code>' + working + '</code>');
+      if (health && health.blobs === true) {
+        addRow('ok', 'Database (Netlify Blobs)', 'Working — data can be saved');
+      } else {
+        addRow('bad', 'Database (Netlify Blobs)', 'NOT available' + (health && health.blobsError ? (' — ' + health.blobsError) : ''));
+        if (health && health.env) {
+          addRow(health.env.hasSiteId ? 'ok' : 'warn', 'Env var: Site ID',
+            health.env.hasSiteId ? 'Present' : 'Missing — add <code>BCI_SITE_ID</code>');
+          addRow(health.env.hasToken ? 'ok' : 'warn', 'Env var: Netlify token',
+            health.env.hasToken ? 'Present' : 'Missing — add <code>BCI_NETLIFY_TOKEN</code>');
+        }
+      }
+    } else {
+      addRow('bad', 'Backend function', 'NOT reachable at either address');
+    }
+
+    // Second check: can we read public data?
+    if (working) {
+      fetch(working + 'categories', { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          addRow(d && d.categories ? 'ok' : 'warn', 'Read test (categories)',
+            d && d.categories ? ('OK — ' + d.categories.length + ' categories found') : 'Unexpected reply');
+          verdict(working, health);
+        })
+        .catch(function (e) {
+          addRow('bad', 'Read test (categories)', 'Failed: ' + e.message);
+          verdict(working, health);
+        });
+    } else {
+      verdict(working, health);
+    }
+  });
+}
+
+function verdict(working, health) {
+  var el = document.getElementById('verdict');
+  if (working && health && health.blobs === true) {
+    el.innerHTML = '<div class="verdict good"><h2>✅ Everything is working</h2>' +
+      'Your backend and database are both live. Go to <a href="/admin">/admin</a> and sign in with ' +
+      '<code>admin</code> / <code>Katta@1998#</code>, then change your password under Settings.</div>';
+    return;
+  }
+  if (working && health && health.blobs === false) {
+    var haveCreds = health.env && health.env.manualCredsReady;
+    el.innerHTML = '<div class="verdict bad"><h2>⚠️ Backend works — but the database is not connected</h2>' +
+      'Your function is running. Netlify just hasn\'t given it access to Netlify Blobs (the database). ' +
+      'Fix it by adding two environment variables:' +
+      '<ol>' +
+      '<li>In Netlify, open your site → <b>Site configuration</b> → <b>Environment variables</b>.</li>' +
+      '<li>Add <code>BCI_SITE_ID</code> — your Site ID, found under <b>Site configuration → General → Site details</b>.</li>' +
+      '<li>Create a token: click your avatar (top-right) → <b>User settings</b> → <b>Applications</b> → ' +
+      '<b>Personal access tokens</b> → <b>New access token</b>. Copy it.</li>' +
+      '<li>Add <code>BCI_NETLIFY_TOKEN</code> — paste that token as the value.</li>' +
+      '<li>Go to <b>Deploys</b> → <b>Trigger deploy</b> → <b>Clear cache and deploy site</b>.</li>' +
+      '<li>Reload this page — the database should then show as working.</li>' +
+      '</ol>' +
+      (haveCreds ? '<p><b>Note:</b> both variables are already set, but the database still refused the connection. ' +
+        'Double-check the Site ID is correct and the token is valid (not expired/revoked).</p>' : '') +
+      '</div>';
+    return;
+  }
+  el.innerHTML = '<div class="verdict bad"><h2>❌ The backend function is not deployed</h2>' +
+    'Your pages load, but <code>api.js</code> is not running, so login and saving cannot work.' +
+    '<ol>' +
+    '<li>Open your <b>GitHub repository</b> and confirm the file <code>netlify/functions/api.js</code> exists ' +
+    '(click the <code>netlify</code> folder → <code>functions</code>). If it is missing, upload it with that exact path.</li>' +
+    '<li>Confirm <code>netlify.toml</code> and <code>package.json</code> are in the <b>top level</b> of the repository — ' +
+    'not inside an extra <code>bongani-site</code> folder.</li>' +
+    '<li>In Netlify → <b>Deploys</b>, check the newest deploy says <b>Published</b> (green). If it failed (red), open it and read the error at the bottom of the log.</li>' +
+    '<li>In Netlify → <b>Functions</b>, you should see a function named <code>api</code> listed. If the list is empty, Netlify did not find the functions folder.</li>' +
+    '</ol></div>';
+}
+
+run();
+</script>
+</body>
+</html>
